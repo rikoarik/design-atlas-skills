@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import { normalizeReference, filterReferences, makePrompt, makeInstallCommand, presets, safeURL, sortReferences } from "../lib/atlas.ts";
+const root=new URL("../skills/dexotic-design-atlas/references/",import.meta.url);
+const read=name=>JSON.parse(readFileSync(new URL(name,root),"utf8"));
+const refs=sortReferences(read("catalog.json").references.map(normalizeReference));
+const projects=read("project-profiles.json").projects,styles=read("style-profiles.json").styles;
+test("catalog maps all references without duplicate IDs",()=>{assert.equal(refs.length,337);assert.equal(new Set(refs.map(r=>r.id)).size,refs.length);assert.equal(refs[0].id,"dig-023");assert.ok(refs.every(r=>r.thumb.endsWith(".webp")&&r.width>0&&r.height>0));});
+test("category, style, search and saved filters combine",()=>{const r=refs.find(x=>x.styles.length);const found=filterReferences(refs,{query:r.id,category:r.category,style:r.styles[0],savedOnly:true},[r.id]);assert.deepEqual(found.map(x=>x.id),[r.id]);assert.equal(filterReferences(refs,{query:"nonexistent-query-728839",category:"",style:"",savedOnly:false},[]).length,0);});
+test("all eight presets map to real project and style profiles",()=>{assert.equal(presets.length,8);for(const p of presets){assert.ok(projects.some(x=>x.id===p.project),p.project);assert.ok(!p.style||styles.some(x=>x.id===p.style),p.style);}});
+test("Figma prompt respects language, selected IDs and no-code output",()=>{const p={...presets[3],language:"id",icons:"Lucide",anti:true,reuse:true,external:true};const prompt=makePrompt(p,projects,styles,[refs[0]]);assert.ok(prompt.includes("ALUR KERJA"));assert.ok(prompt.includes("Figma MCP"));assert.ok(prompt.includes("Jangan tulis production code"));assert.ok(prompt.includes(refs[0].id));assert.ok(prompt.includes("Lucide"));});
+test("installer command is global by default selection and allowlists agents",()=>{assert.equal(makeInstallCommand("all",true),"npx skills add rikoarik/design-atlas-skills --skill dexotic-design-atlas --agent '*' -y -g");assert.ok(makeInstallCommand("codex",false).endsWith("-a codex"));assert.ok(!makeInstallCommand("bad; command",false).includes("bad"));});
+test("reference URLs reject unsafe schemes",()=>{assert.equal(safeURL("javascript:alert(1)"),null);assert.ok(safeURL("https://example.com/"));});

@@ -5,3 +5,13 @@ node_modules/
 .DS_Store
 *.collect.lock
 .catalog-*.tmp
+
+# Next.js website
+/node_modules/
+/.next/
+/out/
+/public/atlas/
+/next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example

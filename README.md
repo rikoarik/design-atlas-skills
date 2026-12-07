@@ -104,22 +104,16 @@ For Figma-native output connect the official remote Figma MCP and use the offici
 
 ## Design Atlas website
 
-The same repository includes the public-facing Atlas website and interactive workspace at [`index.html`](index.html). It uses the skill's existing catalog, project/style profiles, and image files directly, without duplicating the collection or requiring a backend.
-
-- Visual gallery with search, category/style filters, source links, reference detail, favorites and shortlists.
-- Prompt Studio with eight starting templates, Indonesian/English output, editable brief, style and motion preferences, and selected reference IDs.
-- Motion Lab, external discovery directory, and an installer command builder.
-- Favorites and shortlist are stored locally in your browser. Prompts are assembled in the browser, not sent to an AI service.
-
-Preview from the repository root:
+The same repository contains the **Next.js App Router** website, with a searchable visual gallery, prompt studio, saved references, GSAP motion demonstrations and an installer command builder. The website reads the existing skill catalog and generates thumbnails during build; it does not require an API key or backend.
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000. A local HTTP server is needed because the website loads JSON with Fetch; opening the source HTML directly from disk may not load the gallery.
+Open http://localhost:3000. For a static deployment, run `npm run build` and serve `out/`. The repository root is also suitable for the Vercel Next.js framework preset.
 
-For static hosting (e.g. Vercel or GitHub Pages), use the repository root and retain the `skills/dexotic-design-atlas/` directory alongside `index.html`. No build step, environment variables, or backend are required. The installed skill remains in its own folder and is independent of the website. The website does not include private Figma data or install tools automatically.
+See [website setup and testing](docs/website.md). The skill installation commands below continue to use the independent Agent Skills folder, not the Next.js app.
 
 ## Use it
 
