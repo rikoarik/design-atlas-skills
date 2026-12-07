@@ -102,6 +102,25 @@ npx skills add rikoarik/design-atlas-skills --skill dexotic-design-atlas --agent
 
 For Figma-native output connect the official remote Figma MCP and use the official Figma skills, with a supported client and edit rights. No MCP is required for offline reference browsing or design guidance. Design-only requests must not default to code.
 
+## Design Atlas website
+
+The same repository includes the public-facing Atlas website and interactive workspace at [`index.html`](index.html). It uses the skill's existing catalog, project/style profiles, and image files directly, without duplicating the collection or requiring a backend.
+
+- Visual gallery with search, category/style filters, source links, reference detail, favorites and shortlists.
+- Prompt Studio with eight starting templates, Indonesian/English output, editable brief, style and motion preferences, and selected reference IDs.
+- Motion Lab, external discovery directory, and an installer command builder.
+- Favorites and shortlist are stored locally in your browser. Prompts are assembled in the browser, not sent to an AI service.
+
+Preview from the repository root:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. A local HTTP server is needed because the website loads JSON with Fetch; opening the source HTML directly from disk may not load the gallery.
+
+For static hosting (e.g. Vercel or GitHub Pages), use the repository root and retain the `skills/dexotic-design-atlas/` directory alongside `index.html`. No build step, environment variables, or backend are required. The installed skill remains in its own folder and is independent of the website. The website does not include private Figma data or install tools automatically.
+
 ## Use it
 
 Ask your agent to use **Dexotic Design Atlas**. In Claude Code, invoke `/dexotic-design-atlas`; in Codex, use `$dexotic-design-atlas` or the skill selector. Other harnesses can select the skill through their own skill mechanism.
