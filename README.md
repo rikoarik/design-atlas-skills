@@ -2,7 +2,7 @@
 
 A portable design skill that chooses references by **what you are building**, then turns visual observations into a design direction, reusable components, and a consistent icon system.
 
-The collection includes **337 downloaded reference images**, **20 design categories**, **32 style profiles**, and **22 project profiles**. Every image has a source Pin and a visual review. The image files occupy about **74 MB** and are included in the repository.
+The collection includes **337 reviewed online reference images**, **20 design categories**, **32 style profiles**, and **22 project profiles**. Every image has a source Pin, a visual review and a checksum. The lightweight skill ships only instructions, metadata and tools (no reference image binaries). The approximately 74 MB of original image bytes remain accessible in the pinned historical snapshot and source URLs.
 
 Built in the [Agent Skills format](https://agentskills.io/specification), with installation paths for **Claude Code, Codex, OpenCode, Hermes**, and other compatible harnesses. The skill does not require a ChatGPT account, a Pinterest login, an MCP server, or an API key for its local catalog.
 
@@ -40,7 +40,7 @@ Use `--copy` if you want independent copies instead of the installer's default l
 Requires Git and **Python 3.10+**. No Python packages are needed to install or search the existing collection.
 
 ```bash
-git clone https://github.com/rikoarik/design-atlas-skills.git
+git clone --depth=1 https://github.com/rikoarik/design-atlas-skills.git
 cd design-atlas-skills
 python3 tools/install.py --all
 ```
@@ -56,7 +56,7 @@ python3 tools/install.py --agent opencode --scope project --project-dir /path/to
 python3 tools/install.py --agent hermes-agent --scope project --project-dir /path/to/project
 ```
 
-The Python installer copies the **whole skill folder**, including all images and nested references. It refuses to overwrite an existing installation and checks every destination before copying. `--all` means the four named harnesses, not every AI product on the machine.
+The Python installer copies the **whole lightweight skill folder**, excluding optional image caches. It refuses to overwrite an existing installation and checks every destination before copying. `--all` means the four named harnesses, not every AI product on the machine.
 
 For another harness with a documented skills directory, supply its **parent skills directory**:
 
@@ -77,11 +77,11 @@ This creates `/path/to/harness/skills/dexotic-design-atlas/`. A folder copy make
 
 The Python installer respects nonempty `CLAUDE_CONFIG_DIR`, `XDG_CONFIG_HOME`, and `HERMES_HOME`. The Skills CLI may use compatible shared directories, such as `.agents/skills/` for OpenCode. Both paths are documented by OpenCode.
 
-For **Hermes project installations**, run `hermes skills trust` from the intended Git project after reviewing the skill. The installer does not grant that trust automatically. For this asset-heavy package, use a full-folder installation; importing only `SKILL.md` or referenced Markdown can omit images whose paths are stored in the JSON catalog. See [compatibility details](docs/compatibility.md).
+For **Hermes project installations**, run `hermes skills trust` from the intended Git project after reviewing the skill. The installer does not grant that trust automatically. Use the complete lightweight folder; importing only `SKILL.md` omits essential metadata and scripts. See [compatibility details](docs/compatibility.md).
 
 ## Universal design workflows
 
-The offline 337-image catalog is unchanged. The skill now also provides a multi-source discovery directory, specific external landing-page and motion candidates, a native Figma workflow, and a runnable original motion demo. External links are not downloaded assets or verified motion recordings.
+The local metadata index for all 337 online images is unchanged. The skill now also provides a multi-source discovery directory, specific external landing-page and motion candidates, a native Figma workflow, and a runnable original motion demo. External links are not downloaded assets or verified motion recordings.
 
 - [Multi-source reference atlas](skills/dexotic-design-atlas/references/multi-source.md)
 - [Figma MCP and design destinations](skills/dexotic-design-atlas/references/figma-workflow.md)
@@ -100,7 +100,7 @@ Install to all CLI-supported targets (not every AI product):
 npx skills add rikoarik/design-atlas-skills --skill dexotic-design-atlas --agent '*' -g -y
 ```
 
-For Figma-native output connect the official remote Figma MCP and use the official Figma skills, with a supported client and edit rights. No MCP is required for offline reference browsing or design guidance. Design-only requests must not default to code.
+For Figma-native output connect the official remote Figma MCP and use the official Figma skills, with a supported client and edit rights. No MCP is required for local metadata search or design guidance; visual inspection needs network access or cached images. Design-only requests must not default to code.
 
 ## Design Atlas website
 
@@ -144,7 +144,7 @@ The 32 style profiles cover minimal, editorial, Swiss grid, typography-led, brut
 
 ## Browse the collection locally
 
-Open `skills/dexotic-design-atlas/assets/gallery.html` in a browser. The gallery uses local relative image paths and supports category, style, and text filters.
+Open `skills/dexotic-design-atlas/assets/gallery.html` in a browser. The gallery lazy-loads remote source images and supports category, style, and text filters. Without internet, use metadata and cached images.
 
 From the repository root:
 
@@ -158,7 +158,7 @@ python3 skills/dexotic-design-atlas/scripts/recommend.py --project poster-campai
 python3 skills/dexotic-design-atlas/scripts/catalog.py check
 ```
 
-Search, recommendations, catalog checks, and gallery generation work without network access or third-party Python packages. **Pillow is optional**, needed for contact-sheet generation and collecting new images:
+Search, recommendations, metadata/cache checks, and generation of the online gallery HTML work without network access or third-party Python packages. Displaying uncached images requires internet. **Pillow is optional**, needed for contact-sheet generation and collecting new images:
 
 ```bash
 python3 -m pip install -r skills/dexotic-design-atlas/requirements.txt
@@ -166,15 +166,19 @@ python3 -m pip install -r skills/dexotic-design-atlas/requirements.txt
 
 Read [the collection workflow](skills/dexotic-design-atlas/references/collection-workflow.md) before adding references. The collector accepts explicitly supplied public Pin/image URLs; it does not log into Pinterest or crawl every board.
 
-## Restore missing images
+## Download reference images only when needed
 
-Normal installations include the images. If a local checkout has lost some image files, restore the missing files from their recorded public source URLs:
+The default installation does not download any reference image. Select relevant IDs with the recommendation script, then preview the bandwidth and fetch only selected images:
 
 ```bash
-python3 tools/restore_assets.py
+cd skills/dexotic-design-atlas
+python3 scripts/reference_assets.py --ids dig-023 ext-006 --dry-run
+python3 scripts/reference_assets.py --ids dig-023 ext-006
 ```
 
-The restorer requires the original SHA-256 and byte size to match before accepting a download. It skips existing valid files and refuses to overwrite a changed existing image. If a source has disappeared or changed, it reports failure instead of silently substituting another image.
+Use `python3 scripts/reference_assets.py --all` only if you explicitly want the entire collection offline (about 74 MB).
+
+The on-demand fetcher uses the recorded source URLs and a pinned existing GitHub snapshot as fallback. It requires the original SHA-256 and byte size to match before accepting a download. It skips existing valid files and refuses to overwrite a changed existing image. If a source has disappeared or changed, it reports failure instead of silently substituting another image.
 
 ## Update
 
@@ -193,12 +197,12 @@ For the Python fallback, pull the repository with `git pull --ff-only`, back up 
 |---|---|
 | `skills/dexotic-design-atlas/SKILL.md` | Portable agent workflow and entry point |
 | `skills/dexotic-design-atlas/references/` | Catalog, project/style profiles, design guidance, source notes |
-| `skills/dexotic-design-atlas/assets/images/` | The 337 original downloaded reference files |
-| `skills/dexotic-design-atlas/assets/gallery.html` | Offline visual browser |
+| `skills/dexotic-design-atlas/assets/images/` | Optional, ignored local cache; absent from a fresh checkout |
+| `skills/dexotic-design-atlas/assets/gallery.html` | Online visual browser with local metadata |
 | `skills/dexotic-design-atlas/scripts/` | Catalog, recommendations, collection, and annotation utilities |
 | `tools/install.py` | Python full-folder installer |
 | `tools/validate.py` | Package integrity and reference checks |
-| `tools/restore_assets.py` | Restore missing source images only when their recorded checksums match |
+| `skills/dexotic-design-atlas/scripts/reference_assets.py` | Download selected reference IDs with verified checksum and cache |
 | `docs/compatibility.md` | Verified installation paths, requirements, and limits |
 | `THIRD_PARTY_NOTICES.md` | Source-image provenance and rights boundaries |
 
@@ -211,6 +215,6 @@ python3 tools/validate.py
 python3 -m unittest discover -s tests -v
 ```
 
-Verified for this snapshot: the Skills CLI discovered the package and installed full copies for Claude Code, Codex, OpenCode, and Hermes into an isolated test project; every installed image matched its catalog SHA-256. The Python installer also copied all 337 images correctly, and its six focused tests passed. Package validation checks the relative links, image integrity, reviewed entries, and style vocabulary. Documentation-based compatibility does **not** mean every model/runtime has been tested end to end. To inspect reference pixels, the chosen harness needs an image-viewing tool or an attached image; text-only agents can use the existing review notes and must state that limitation.
+The original asset-inclusive package was tested with Claude Code, Codex, OpenCode and Hermes. The lightweight distribution preserves the skill format and catalog but replaces bundled image delivery with explicit on-demand downloads. Run the installer and validation tests for this revision before deploying; image-viewing and network capabilities remain harness-dependent.
 
 This is a curated snapshot, not every Pin or every possible style/project combination. Motion references are mostly stills. Reference imagery is third-party material with unverified reuse rights, not a production asset license. See [collection status](skills/dexotic-design-atlas/references/collection-status.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

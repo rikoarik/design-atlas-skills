@@ -25,7 +25,8 @@ def main() -> int:
         ROOT / "docs/compatibility.md", ROOT / "tools/install.py",
         SKILL / "SKILL.md", SKILL / "agents/openai.yaml",
         SKILL / "assets/gallery.html", SKILL / "assets/templates/design-contract.json",
-        SKILL / "references/catalog.json", SKILL / "references/project-profiles.json",
+        SKILL / "references/catalog.json", SKILL / "references/asset-sources.json",
+        SKILL / "scripts/reference_assets.py", SKILL / "references/project-profiles.json",
         SKILL / "references/style-profiles.json", SKILL / "references/anti-slop-ui.md",
         SKILL / "references/reusable-components.md", SKILL / "references/iconography.md",
     ]
@@ -83,10 +84,13 @@ def main() -> int:
             errors.append(f"Unknown preferred style: {project['id']}")
 
     gallery = (SKILL / "assets/gallery.html").read_text(encoding="utf-8")
+    marker = '<script type="application/json" id="catalog-data">'
+    rows = json.loads(gallery.split(marker, 1)[1].split("</script>", 1)[0])
+    previews = {r["id"]: r.get("preview") for r in rows}
     for record in catalog:
-        relative = Path(record["local_path"]).relative_to("assets").as_posix()
-        if json.dumps(relative, ensure_ascii=False) not in gallery:
-            errors.append(f"Image missing from relative gallery: {record['id']}")
+        expected = record.get("downloaded_image_url") or record.get("image_url")
+        if previews.get(record["id"]) != expected:
+            errors.append(f"Remote gallery URL missing or changed: {record['id']}")
 
     check = subprocess.run(
         [sys.executable, str(SKILL / "scripts/catalog.py"), "check"],
@@ -104,6 +108,7 @@ def main() -> int:
         "skill": SKILL.name,
         "references": len(catalog),
         "images_checked": image_check.get("files_checked", 0),
+        "remote_references": image_check.get("remote_only", 0),
         "categories": len({r["category_slug"] for r in catalog}),
         "styles": len(styles),
         "styles_with_references": len(coverage),

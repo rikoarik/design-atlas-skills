@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-The predev/prebuild script copies the existing 337 source references into a generated public directory and uses Sharp to generate small WebP thumbnails. The source catalog and images remain authoritative; no image files are duplicated in Git. The detail dialog uses the original full-size image. Static export uses Next Image with the default optimizer disabled because thumbnails are generated during the build.
+The predev/prebuild script prepares website assets from verified local cache or remote source bytes, preferring the pinned historical snapshot and falling back to approved source URLs. It checks the catalogued size and SHA-256, then uses Sharp to generate WebP thumbnails. This website build requires network access unless all images are cached locally, but ordinary skill installation does not. No reference image binaries are tracked in the current working tree. The detail dialog uses the original full-size image. Static export uses Next Image with the default optimizer disabled because thumbnails are generated during the build.
 
 ```sh
 npm test

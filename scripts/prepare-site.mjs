@@ -1,10 +1,38 @@
-import { cp, mkdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
 import sharp from "sharp";
 
 const root = resolve(process.cwd(), "skills/dexotic-design-atlas");
 const dest = resolve(process.cwd(), "public/atlas");
 const catalog = JSON.parse(await readFile(join(root, "references/catalog.json"), "utf8"));
+const delivery = JSON.parse(await readFile(join(root,"references/asset-sources.json"),"utf8"));
+if(delivery.mode !== "remote-on-demand" || !/^https:\/\/raw\.githubusercontent\.com\/rikoarik\/design-atlas-skills\/[0-9a-f]{40}\/skills\/dexotic-design-atlas\/$/.test(delivery.snapshot_base)) throw Error("Invalid reference snapshot");
+function verify(ref, data) {
+ if(data.length !== ref.byte_size || createHash("sha256").update(data).digest("hex") !== ref.sha256) throw Error("Checksum mismatch: "+ref.id);
+ return data;
+}
+async function remoteBytes(ref) {
+ if(!Number.isInteger(ref.byte_size)||ref.byte_size<1||ref.byte_size>12*1024*1024||!/^[0-9a-f]{64}$/.test(ref.sha256)) throw Error("Invalid image metadata: "+ref.id);
+ try { return verify(ref,await readFile(join(root,ref.local_path))); }
+ catch(error) { if(error?.code!=="ENOENT") throw error; }
+ const urls=[delivery.snapshot_base+ref.local_path,...new Set([ref.downloaded_image_url,ref.image_url].filter(Boolean))];
+ const failures=[];
+ for(const value of urls){
+  try{
+   const url=new URL(value);
+   if(url.protocol!=="https:"||url.username||url.password||url.port||!(value===delivery.snapshot_base+ref.local_path||url.hostname==="i.pinimg.com")) throw Error("Unapproved source");
+   const res=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(25000),headers:{"User-Agent":"DexoticDesignAtlas/2.1","Accept":"image/*"}});
+   if(!res.ok||!res.body) throw Error("HTTP "+res.status);
+   const reader=res.body.getReader();let length=0;const chunks=[];
+   try{
+    while(true){const {done,value:chunk}=await reader.read();if(done)break;length+=chunk.length;if(length>ref.byte_size){await reader.cancel();throw Error("Image exceeds expected size");}chunks.push(Buffer.from(chunk));}
+   }finally{reader.releaseLock();}
+   return verify(ref,Buffer.concat(chunks,length));
+  }catch(error){failures.push(String(error));}
+ }
+ throw Error("Unable to prepare "+ref.id+": "+failures.join("; "));
+}
 if (!Array.isArray(catalog.references) || !catalog.references.length) throw Error("Empty catalog");
 const ids = new Set();
 for (const ref of catalog.references) {
@@ -21,8 +49,8 @@ await mkdir(join(dest, "images"), { recursive: true });
 for (let i=0;i<catalog.references.length;i+=8) {
   await Promise.all(catalog.references.slice(i,i+8).map(async ref => {
     const filename = ref.local_path.split("/").at(-1);
-    const source = join(root, ref.local_path);
-    await cp(source, join(dest,"images",filename));
+    const source = await remoteBytes(ref);
+    await writeFile(join(dest,"images",filename),source);
     await sharp(source, { pages: 1 })
       .rotate().resize({ width: 720, height: 720, fit: "inside", withoutEnlargement: true })
       .webp({ quality: 83 }).toFile(join(dest,"thumbs",ref.id+".webp"));

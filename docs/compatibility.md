@@ -42,7 +42,7 @@ Source: [OpenCode skills](https://opencode.ai/docs/skills/).
 
 User skills live under `~/.hermes/skills/`, or the profile selected by `HERMES_HOME`. Current project discovery includes `.hermes/skills/` and `.agents/skills/` at the nearest Git root. Project-local skills require the user's explicit `hermes skills trust` decision; this repository's installer does not grant it.
 
-Hermes's native GitHub/URL import documentation describes copying the entry point and referenced support files. Many of this atlas's image paths live inside `catalog.json`. Prefer the recommended Skills CLI command or the Python full-folder copier so all 337 files are present; a standalone `SKILL.md` import is insufficient.
+Hermes's native GitHub/URL import documentation describes copying the entry point and referenced support files. Many of this atlas's image paths live inside `catalog.json`. Prefer the recommended Skills CLI command or Python full-folder copier so all metadata and tools are present; a standalone `SKILL.md` import is insufficient. Images are fetched on demand.
 
 Sources: [Hermes skills](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/skills.md), [Hermes profiles](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/profiles.md).
 
@@ -54,8 +54,8 @@ Agent Skills compatibility covers the package format. Image handling, tool permi
 
 ## Installing the complete collection
 
-Use the GitHub repository source `rikoarik/design-atlas-skills` with the Skills CLI. Its direct-download transport documents limits smaller than this image bundle; downloading a raw entry point or a small supporting-file subset is not equivalent to cloning the repository.
+Use the GitHub repository source `rikoarik/design-atlas-skills` with the Skills CLI. The lightweight tip omits the 337 image binaries. A full-history Git clone can still transfer historical assets; use `--depth=1` when cloning manually.
 
-The Python fallback makes independent full copies, so installing all four harnesses can use roughly four times the image storage. The Skills CLI supports links and `--copy`; choose the mode appropriate to your machine and runtime.
+The Python fallback makes independent lightweight copies without transferring optional image caches. The Skills CLI supports links and `--copy`; choose the mode appropriate to your machine and runtime.
 
 Sources: [Skills CLI README](https://github.com/vercel-labs/skills), [command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md), [agent mappings](https://github.com/vercel-labs/skills/blob/main/src/agents.ts).

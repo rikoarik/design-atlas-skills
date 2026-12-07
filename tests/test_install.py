@@ -71,6 +71,23 @@ class InstallerTests(unittest.TestCase):
             if source_file.is_file():
                 self.assertEqual(source_file.read_bytes(), (destination / source_file.relative_to(self.source)).read_bytes())
 
+    def test_remote_installer_does_not_copy_images(self):
+        import hashlib
+        image = self.source / "assets/images/example.png"
+        image.write_bytes(b"test")
+        self.catalog["references"][0] = {"id": "example", "local_path": "assets/images/example.png",
+                                        "downloaded_image_url": "https://i.pinimg.com/example.png",
+                                        "byte_size": 4, "sha256": hashlib.sha256(b"test").hexdigest()}
+        self.write_catalog()
+        (self.source / "references/asset-sources.json").write_text('{"mode":"remote-on-demand"}')
+        destination = self.root / "dest" / installer.SKILL_NAME
+        result = installer.install(self.source, [destination])
+        self.assertEqual(result["images"], 0)
+        self.assertEqual(result["remote_references"], 1)
+        self.assertFalse((destination / "assets/images").exists())
+        image.unlink()
+        self.assertEqual(installer.validate_source(self.source)["images"], 0)
+
     def test_preflight_collision_prevents_every_install(self):
         first = self.root / "first" / installer.SKILL_NAME
         second = self.root / "second" / installer.SKILL_NAME
