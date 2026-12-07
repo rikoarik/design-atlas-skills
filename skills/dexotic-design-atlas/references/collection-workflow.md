@@ -54,6 +54,6 @@ Bedakan reference_scope atau reference_kind untuk mockup layar, moodboard, poste
 
 Gunakan `catalog.py check` untuk integritas berkas dan `stats` untuk angka terakhir. Keduanya tidak menilai mutu desain, atribusi, atau kebenaran klaim visual. Untuk penelusuran offline, `catalog.py gallery --output /path/to/gallery.html` menghasilkan galeri dengan gambar tertanam; buat hanya ketika hasil tersebut dibutuhkan.
 
-Untuk galeri yang tinggal bersama folder gambar, gunakan `gallery --image-mode relative --output assets/gallery.html`. Mode relatif bergantung pada gambar di folder skill; mode embedded dapat dipindahkan sebagai satu HTML. Galeri mendukung filter kategori dan gaya yang telah ditinjau, serta menampilkan batas inspeksi.
+Distribusikan galeri dengan `gallery --image-mode remote --output assets/gallery.html`. Mode remote memakai URL gambar; mode relative dan embedded membutuhkan cache lokal. Jangan commit folder cache; jalankan pemeriksaan metadata, lalu `check --require-local` hanya untuk snapshot offline lengkap. Galeri mendukung filter kategori dan gaya yang telah ditinjau, serta menampilkan batas inspeksi.
 
 Catat gaya teramati pada `style_tags` memakai profil yang tersedia di style-profiles.json. Biarkan style_candidate sebagai niat pencarian. `source_ref` dari pencarian lama hanya jejak penemuan; gunakan URL sumber dan buka kembali melalui alat yang tersedia jika memerlukan kutipan dalam percakapan baru.

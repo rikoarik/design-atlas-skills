@@ -2,7 +2,7 @@
 
 Snapshot pengumpulan dan peninjauan: **7 Desember 2026**.
 
-Koleksi berisi **337 gambar lokal unik** (74,097,409 byte, sekitar 74.1 MB), **20 kategori**, **32 profil gaya**, dan **22 profil proyek**. Seluruh gambar sudah diunduh dan ditinjau secara visual. Tidak ada ID Pin atau hash SHA-256 gambar yang berulang; pemeriksaan kemiripan dHash pada koleksi ini juga tidak menemukan pasangan dekat dengan jarak ≤3 dan rasio gambar serupa.
+Koleksi berisi **337 referensi gambar unik** (74,097,409 byte, sekitar 74.1 MB), **20 kategori**, **32 profil gaya**, dan **22 profil proyek**. Seluruh gambar sudah diunduh dan ditinjau secara visual. Tidak ada ID Pin atau hash SHA-256 gambar yang berulang; pemeriksaan kemiripan dHash pada koleksi ini juga tidak menemukan pasangan dekat dengan jarak ≤3 dan rasio gambar serupa.
 
 Format sumber yang disimpan: 283 JPEG, 50 PNG, 3 WEBP, dan 1 GIF. Berkas gambar mempertahankan byte yang diunduh. Galeri dan contact sheet adalah indeks tampilan; bukan karya referensi tambahan.
 
@@ -72,7 +72,7 @@ Tag menunjukkan ciri visual yang terlihat dan penilaian editorial untuk pemiliha
 
 ## Bukti dan batas pemakaian
 
-- Semua 337 entri memiliki gambar lokal, URL Pin penemuan, catatan pengamatan, prinsip adaptasi, dan batas inspeksi. Pemeriksaan berkas mencakup keberadaan, format, ukuran, dimensi, dan hash.
+- Semua 337 entri memiliki URL gambar dan metadata hash historis, URL Pin penemuan, catatan pengamatan, prinsip adaptasi, dan batas inspeksi. Pemeriksaan berkas mencakup keberadaan, format, ukuran, dimensi, dan hash.
 - Peninjauan komposisi terutama memakai contact sheet; detail kecil harus dibuka pada ukuran memadai ketika dipakai dalam proyek. Catatan spesifik berada pada `visual_review` setiap entri.
 - Fetch halaman Pin berhasil pada 96 entri; 11 entri mengalami kegagalan atau metadata tidak lengkap. Sebanyak 230 entri tambahan memakai pasangan URL Pin dan URL gambar yang diamati saat penemuan tanpa meminta ulang metadata halaman Pin. Ini bukan bukti bahwa seluruh halaman Pin masih dapat dibuka sekarang.
 - Kreator, sumber asli, dan hak produksi belum terverifikasi pada koleksi ini. Tautan keluar Pin disimpan terpisah dan tidak dianggap otomatis sebagai atribusi. Gunakan karya sebagai referensi visual; tentukan hak aset yang akan dipakai dalam hasil akhir secara terpisah.
@@ -83,6 +83,6 @@ Tag menunjukkan ciri visual yang terlihat dan penilaian editorial untuk pemiliha
 
 ## Menggunakan koleksi
 
-Mulai dari `scripts/recommend.py` dengan jenis proyek, brief, dan gaya eksplisit bila ada. Buka gambar terpilih, sesuaikan prinsipnya dengan isi proyek, lalu gunakan panduan anti-slop, komponen reusable, dan ikon. `assets/gallery.html` menyediakan filter kategori, gaya, dan kata kunci dengan gambar lokal relatif.
+Mulai dari `scripts/recommend.py` dengan jenis proyek, brief, dan gaya eksplisit bila ada. Buka gambar terpilih, sesuaikan prinsipnya dengan isi proyek, lalu gunakan panduan anti-slop, komponen reusable, dan ikon. `assets/gallery.html` menyediakan filter kategori, gaya, dan kata kunci dengan gambar online lazy-loaded. Gambar tidak ikut instalasi; `assets/images/` hanya cache opsional.
 
 Jumlah aktual setelah pembaruan berikutnya dapat diperiksa dengan `python3 scripts/catalog.py stats`. Jalankan `python3 scripts/catalog.py check` setelah perubahan berkas atau metadata.

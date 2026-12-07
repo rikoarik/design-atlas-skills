@@ -20,6 +20,7 @@ import sys
 import textwrap
 import unicodedata
 from urllib.parse import urlparse
+from reference_assets import metadata
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -180,7 +181,7 @@ def stats(records, root, data):
             pass
     emit({"collection_date": data.get("collection_date"), "references": len(records),
           "unique_pin_urls": len({pin_key(r.get("pinterest_url")) for r in records if r.get("pinterest_url")}),
-          "local_files_present": present, "visually_reviewed": sum(is_reviewed(r) for r in records),
+          "local_files_present": present, "delivery": "remote-on-demand", "visually_reviewed": sum(is_reviewed(r) for r in records),
           "by_category": dict(sorted(Counter(r.get("category_slug", "uncategorized") for r in records).items())),
           "by_download_status": dict(sorted(Counter(str(r.get("download_status", "unknown")) for r in records).items())),
           "by_review_status": dict(sorted(Counter(review_status(r) for r in records).items())),
@@ -209,14 +210,14 @@ def search(records, args):
           "total_matches": len(ranked), "returned": min(args.limit, len(ranked)),
           "results": [{"id": r.get("id"), "title": r.get("title"), "category_slug": r.get("category_slug"),
                        "score": score, "review_status": review_status(r), "local_path": r.get("local_path"),
-                       "pinterest_url": r.get("pinterest_url"), "visual_review": r.get("visual_review")}
+                       "pinterest_url": r.get("pinterest_url"), "remote_image_url": r.get("downloaded_image_url") or r.get("image_url"), "visual_review": r.get("visual_review")}
                       for score, r in ranked[:args.limit]]})
 
 
-def check(records, root, data):
+def check(records, root, data, require_local=False):
     errors, warnings = [], []
     ids, pins, hashes = defaultdict(list), defaultdict(list), defaultdict(list)
-    checked = 0
+    checked = remote_only = 0
     if data.get("schema_version") != 1:
         errors.append("schema_version must be 1")
     for index, record in enumerate(records):
@@ -241,8 +242,16 @@ def check(records, root, data):
             if declared_download:
                 errors.append(f"{label}: downloaded record has no local_path")
             continue
+        try:
+            _, size, expected_hash, _ = metadata(record)
+        except ValueError as exc:
+            errors.append(f"{label}: {exc}")
+            continue
+        hashes[expected_hash].append(label)
         if not path.is_file():
-            errors.append(f"{label}: local file missing: {record.get('local_path')}")
+            remote_only += 1
+            if require_local:
+                errors.append(f"{label}: local file missing: {record.get('local_path')}")
             continue
         try:
             content = path.read_bytes()
@@ -252,7 +261,8 @@ def check(records, root, data):
             continue
         checked += 1
         digest = hashlib.sha256(content).hexdigest()
-        hashes[digest].append(label)
+        if len(content) != size:
+            errors.append(f"{label}: byte size mismatch")
         if not declared_download:
             warnings.append(f"{label}: file exists but download_status is {record.get('download_status')!r}")
         if record.get("sha256") != digest:
@@ -266,7 +276,7 @@ def check(records, root, data):
         if groups:
             errors.append(f"duplicate {kind}: {len(groups)} groups, {sum(len(v) - 1 for v in groups.values())} extra records")
     emit({"ok": not errors, "references": len(records), "files_checked": checked,
-          "unique_image_files": len(hashes), "duplicate_groups": duplicates, "errors": errors, "warnings": warnings})
+          "remote_only": remote_only, "unique_catalog_hashes": len(hashes), "unique_image_files": checked, "duplicate_groups": duplicates, "errors": errors, "warnings": warnings})
     return 0 if not errors else 1
 
 
@@ -332,6 +342,14 @@ def gallery(records, root, args):
     for record in records:
         row = dict(record)
         row["preview"] = None
+        if args.image_mode == "remote":
+            try:
+                row["preview"] = metadata(record)[3][0]
+                embedded += 1
+            except ValueError as exc:
+                skipped.append({"id": record.get("id"), "reason": str(exc)})
+            items.append(row)
+            continue
         try:
             path = asset_path(record, root)
             if path and path.is_file():
@@ -351,7 +369,7 @@ def gallery(records, root, args):
     output.write_text(page, encoding="utf-8")
     emit({"output": str(output), "references": len(items), "images_available": embedded,
           "image_mode": args.image_mode,
-          "bytes": output.stat().st_size, "image_errors": skipped, "network_required": False})
+          "bytes": output.stat().st_size, "image_errors": skipped, "network_required": args.image_mode == "remote"})
     return 1 if skipped else 0
 
 
@@ -368,7 +386,7 @@ dialog{width:min(1250px,96vw);max-height:92vh;background:var(--bg);color:var(--i
 <header><div class="brand">DEXOTIC / REFERENCE COLLECTION</div><h1>Design Atlas</h1><p>Telusuri referensi berdasarkan bidang dan kata kunci. Buka gambar untuk melihat sumber, status peninjauan, dan catatan yang tersedia.</p>
 <div class="controls"><div class="field"><label for="query">Cari judul, tag, atau catatan</label><input id="query" type="search" placeholder="Contoh: mobile, typography, packaging" autocomplete="off"></div><div class="field"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option></select></div><div class="field"><label for="style">Gaya yang sudah ditinjau</label><select id="style"><option value="">Semua gaya</option></select></div></div><p id="count" aria-live="polite"></p></header>
 <main><div id="grid" class="grid"></div><div id="empty" class="empty" hidden>Tidak ada referensi yang cocok. Coba kata lain atau ganti kategori.</div></main>
-<footer>Gambar disimpan untuk referensi desain. Hak penggunaan kembali mengikuti ketentuan pemilik karya. Catatan visual hanya berlaku jika status peninjauannya sudah selesai.</footer>
+<footer>Referensi visual dimuat sesuai mode galeri; mode online membutuhkan internet. Hak penggunaan kembali mengikuti ketentuan pemilik karya. Catatan visual hanya berlaku jika status peninjauannya sudah selesai.</footer>
 <dialog id="detail" aria-labelledby="detail-title"><div class="detail-head"><h2 id="detail-title"></h2><button type="button" class="close" id="close">Tutup</button></div><div class="detail-body"><div id="full-image" class="full-image"></div><div id="detail-copy" class="detail-copy"></div></div></dialog>
 <script type="application/json" id="catalog-data">__CATALOG_DATA__</script>
 <script>
@@ -385,8 +403,8 @@ const index=new Map(refs.map(r=>[r,normalize([r.id,r.title,r.category_slug,JSON.
 for(const name of [...new Set(refs.map(r=>r.category_slug||'uncategorized'))].sort()){const option=text('option',name.replaceAll('-',' '));option.value=name;category.append(option)}
 for(const name of [...new Set(refs.flatMap(r=>r.style_tags||[]))].sort()){const option=text('option',name.replaceAll('-',' '));option.value=name;style.append(option)}
 function render(){const tokens=normalize(query.value).trim().split(/\s+/).filter(Boolean);const rows=refs.filter(r=>(!category.value||(r.category_slug||'uncategorized')===category.value)&&(!style.value||(r.style_tags||[]).includes(style.value))&&(!tokens.length||tokens.some(token=>index.get(r).includes(token))));grid.replaceChildren();$('empty').hidden=rows.length>0;$('count').textContent=`${rows.length} dari ${refs.length} referensi · pencarian mencocokkan salah satu kata`;
- for(const r of rows){const card=text('article','','card'),button=document.createElement('button'),thumb=text('span','','thumb');button.type='button';button.setAttribute('aria-label',`Buka ${r.id}: ${r.title||''}`);if(r.preview){const img=document.createElement('img');img.src=r.preview;img.alt=r.title||r.id;img.loading='lazy';img.decoding='async';thumb.append(img)}else{thumb.textContent='Gambar belum tersedia'}const info=text('span','','info');info.append(text('span',`${r.id} / ${(r.category_slug||'').replaceAll('-',' ')}`,'meta'),text('span',r.title||'Tanpa judul','title'),text('span',reviewed(r)?'Visual sudah ditinjau':'Visual belum ditinjau','status'));button.append(thumb,info);button.addEventListener('click',()=>openDetail(r));card.append(button);grid.append(card)} }
-function openDetail(r){$('detail-title').textContent=`${r.id} — ${r.title||'Tanpa judul'}`;const image=$('full-image');image.replaceChildren();if(r.preview){const img=document.createElement('img');img.src=r.preview;img.alt=r.title||r.id;image.append(img)}else image.append(text('p','Gambar belum tersedia'));const box=$('detail-copy');box.replaceChildren();const dl=document.createElement('dl');for(const [label,value] of [['Kategori',r.category_slug],['Peninjauan',state(r)],['Cara tinjau',review(r).inspection_level||'Belum tercatat'],['Gaya',(r.style_tags||[]).join(' · ')||'Belum diklasifikasi'],['Ukuran',r.width&&r.height?`${r.width} × ${r.height}`:'Belum diketahui'],['Kreator',r.creator||'Belum terverifikasi']]){dl.append(text('dt',label),text('dd',typeof value==='object'?JSON.stringify(value):value))}box.append(dl);const links=text('div','','links');for(const [label,value] of [['Buka Pinterest',r.pinterest_url],['Sumber asli',r.original_source_url],['Tautan dari Pin',r.linked_source_url],['Halaman penemuan',r.discovery_source_url]]){const url=safeURL(value);if(url){const a=text('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}}box.append(links);const vr=review(r);if(Array.isArray(vr.observations)&&vr.observations.length){box.append(text('h3','Observasi visual'));const list=document.createElement('ul');for(const item of vr.observations)list.append(text('li',typeof item==='object'?JSON.stringify(item):item));box.append(list)}if(vr.transfer_principle){box.append(text('h3','Prinsip yang dapat diterapkan'),text('p',vr.transfer_principle))}if(Array.isArray(vr.limitations)&&vr.limitations.length){box.append(text('h3','Batas peninjauan'));const list=document.createElement('ul');for(const item of vr.limitations)list.append(text('li',item));box.append(list)}if(Array.isArray(r.tags)&&r.tags.length){box.append(text('h3','Tag'),text('p',r.tags.join(' · ')))}if(r.notes){box.append(text('h3','Catatan sumber'),text('p',r.notes))}modal.showModal()}
+ for(const r of rows){const card=text('article','','card'),button=document.createElement('button'),thumb=text('span','','thumb');button.type='button';button.setAttribute('aria-label',`Buka ${r.id}: ${r.title||''}`);if(r.preview){const img=document.createElement('img');img.src=r.preview;img.alt=r.title||r.id;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{thumb.textContent='Gambar tidak dapat dimuat; buka sumber pada detail.'},{once:true});thumb.append(img)}else{thumb.textContent='Gambar belum tersedia'}const info=text('span','','info');info.append(text('span',`${r.id} / ${(r.category_slug||'').replaceAll('-',' ')}`,'meta'),text('span',r.title||'Tanpa judul','title'),text('span',reviewed(r)?'Visual sudah ditinjau':'Visual belum ditinjau','status'));button.append(thumb,info);button.addEventListener('click',()=>openDetail(r));card.append(button);grid.append(card)} }
+function openDetail(r){$('detail-title').textContent=`${r.id} — ${r.title||'Tanpa judul'}`;const image=$('full-image');image.replaceChildren();if(r.preview){const img=document.createElement('img');img.src=r.preview;img.alt=r.title||r.id;img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{image.textContent='Gambar tidak dapat dimuat; lihat tautan sumber.'},{once:true});image.append(img)}else image.append(text('p','Gambar belum tersedia'));const box=$('detail-copy');box.replaceChildren();const dl=document.createElement('dl');for(const [label,value] of [['Kategori',r.category_slug],['Peninjauan',state(r)],['Cara tinjau',review(r).inspection_level||'Belum tercatat'],['Gaya',(r.style_tags||[]).join(' · ')||'Belum diklasifikasi'],['Ukuran',r.width&&r.height?`${r.width} × ${r.height}`:'Belum diketahui'],['Kreator',r.creator||'Belum terverifikasi']]){dl.append(text('dt',label),text('dd',typeof value==='object'?JSON.stringify(value):value))}box.append(dl);const links=text('div','','links');for(const [label,value] of [['Buka Pinterest',r.pinterest_url],['Sumber asli',r.original_source_url],['Tautan dari Pin',r.linked_source_url],['Halaman penemuan',r.discovery_source_url]]){const url=safeURL(value);if(url){const a=text('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}}box.append(links);const vr=review(r);if(Array.isArray(vr.observations)&&vr.observations.length){box.append(text('h3','Observasi visual'));const list=document.createElement('ul');for(const item of vr.observations)list.append(text('li',typeof item==='object'?JSON.stringify(item):item));box.append(list)}if(vr.transfer_principle){box.append(text('h3','Prinsip yang dapat diterapkan'),text('p',vr.transfer_principle))}if(Array.isArray(vr.limitations)&&vr.limitations.length){box.append(text('h3','Batas peninjauan'));const list=document.createElement('ul');for(const item of vr.limitations)list.append(text('li',item));box.append(list)}if(Array.isArray(r.tags)&&r.tags.length){box.append(text('h3','Tag'),text('p',r.tags.join(' · ')))}if(r.notes){box.append(text('h3','Catatan sumber'),text('p',r.notes))}modal.showModal()}
 $('close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}});query.addEventListener('input',render);category.addEventListener('change',render);style.addEventListener('change',render);render();
 </script></body></html>'''
 
@@ -411,7 +429,8 @@ def main():
     finder.add_argument("--reviewed", action="store_true", help="include only visually reviewed references")
     show = commands.add_parser("show", help="print the complete JSON record for an ID")
     show.add_argument("id")
-    commands.add_parser("check", help="validate IDs, pins, local files, image headers, dimensions, and SHA-256")
+    verify = commands.add_parser("check", help="validate metadata and existing cache")
+    verify.add_argument("--require-local", action="store_true")
     sheet = commands.add_parser("contact-sheet", help="create paginated JPG contact sheets (requires Pillow)")
     sheet.add_argument("--category")
     sheet.add_argument("--ids", help="comma-separated reference IDs")
@@ -419,7 +438,7 @@ def main():
     sheet.add_argument("--page-size", type=positive, default=20, help="images per page, maximum 20")
     web = commands.add_parser("gallery", help="create a responsive offline HTML gallery with embedded images")
     web.add_argument("--output", required=True)
-    web.add_argument("--image-mode", choices=["embedded", "relative"], default="embedded", help="embed images for one file, or retain relative paths for a skill bundle")
+    web.add_argument("--image-mode", choices=["embedded", "relative", "remote"], default="remote", help="embed images for one file, or retain relative paths for a skill bundle")
     args = parser.parse_args()
     if args.command == "contact-sheet" and args.page_size > 20:
         parser.error("--page-size may not exceed 20")
@@ -436,7 +455,7 @@ def main():
                 raise ValueError(f"expected one record for {args.id!r}; found {len(matches)}")
             emit(matches[0])
         elif args.command == "check":
-            return check(records, root, data)
+            return check(records, root, data, args.require_local)
         elif args.command == "contact-sheet":
             return contact_sheet(records, root, args)
         elif args.command == "gallery":
