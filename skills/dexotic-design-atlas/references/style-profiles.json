@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "notes": "Style tags are editorial visual classifications; they do not prove art-history provenance or complete style coverage.",
+  "styles": [
+    {
+      "id": "minimal",
+      "label": "Minimal / restrained",
+      "aliases": [
+        "minimalis",
+        "minimalism",
+        "clean"
+      ],
+      "signature": "Sedikit elemen dengan hierarki dan jarak yang jelas.",
+      "watchout": "Jangan mengurangi informasi penting demi tampilan kosong."
+    },
+    {
+      "id": "editorial",
+      "label": "Editorial",
+      "aliases": [
+        "editorial",
+        "magazine",
+        "majalah"
+      ],
+      "signature": "Ritme tipografi, foto, dan urutan isi.",
+      "watchout": "Perlu materi yang mendukung ritme; satu spread belum membuktikan seluruh sistem."
+    },
+    {
+      "id": "swiss-grid",
+      "label": "Swiss / grid",
+      "aliases": [
+        "swiss",
+        "international",
+        "grid"
+      ],
+      "signature": "Penyelarasan dan grid kuat, tipografi membentuk struktur.",
+      "watchout": "Jangan menyatakan pengaruh historis hanya dari layout rapi."
+    },
+    {
+      "id": "typography-led",
+      "label": "Typography-led",
+      "aliases": [
+        "tipografi",
+        "typographic",
+        "type"
+      ],
+      "signature": "Huruf dan skala teks menjadi unsur dominan.",
+      "watchout": "Tetap periksa urutan baca dan panjang isi nyata."
+    },
+    {
+      "id": "brutalist",
+      "label": "Brutalist",
+      "aliases": [
+        "brutalism",
+        "brutalist"
+      ],
+      "signature": "Struktur tegas, karakter mentah atau massa yang kuat sesuai medium.",
+      "watchout": "Brutalism web dan arsitektur memiliki konteks berbeda."
+    },
+    {
+      "id": "neo-brutalist",
+      "label": "Neo-brutalist",
+      "aliases": [
+        "neobrutalism",
+        "neo brutalism"
+      ],
+      "signature": "Kontras tegas, batas tampak, bentuk sederhana, sering memakai shadow keras.",
+      "watchout": "Jaga hierarki dan kontrol saat banyak unsur keras."
+    },
+    {
+      "id": "luxury-refined",
+      "label": "Luxury / refined",
+      "aliases": [
+        "luxury",
+        "premium",
+        "elegant",
+        "mewah"
+      ],
+      "signature": "Proporsi, detail tipografi, material atau foto yang tertahan.",
+      "watchout": "Kesan mewah tidak membuktikan harga atau kualitas produk."
+    },
+    {
+      "id": "playful",
+      "label": "Playful",
+      "aliases": [
+        "ceria",
+        "fun",
+        "playful"
+      ],
+      "signature": "Bentuk, warna, atau ilustrasi dengan karakter ringan.",
+      "watchout": "Sesuaikan dengan audiens dan seriusnya tugas."
+    },
+    {
+      "id": "maximalist",
+      "label": "Maximalist",
+      "aliases": [
+        "maximalism",
+        "maximalist",
+        "psychedelic"
+      ],
+      "signature": "Kepadatan motif, warna, atau tipe dengan aturan ritme.",
+      "watchout": "Bedakan kepadatan sengaja dari hierarki yang hilang."
+    },
+    {
+      "id": "retro-vintage",
+      "label": "Retro / vintage",
+      "aliases": [
+        "retro",
+        "vintage",
+        "70s",
+        "80s"
+      ],
+      "signature": "Ciri cetak, bentuk, tipe, atau warna yang merujuk masa lalu.",
+      "watchout": "Jangan memastikan tahun atau era asal karya dari penampilan."
+    },
+    {
+      "id": "y2k",
+      "label": "Y2K",
+      "aliases": [
+        "y2k",
+        "2000s"
+      ],
+      "signature": "Eksplorasi digital, chrome, bentuk dan tipe yang mengingatkan estetika Y2K.",
+      "watchout": "Chrome saja tidak cukup untuk atribusi sejarah."
+    },
+    {
+      "id": "futuristic-cyber",
+      "label": "Futuristic / cyber",
+      "aliases": [
+        "cyber",
+        "futuristic",
+        "futuristik",
+        "sci-fi"
+      ],
+      "signature": "Kontras digital, metal, cahaya, data, atau bentuk teknis.",
+      "watchout": "Hindari detail dekoratif yang menghambat pembacaan."
+    },
+    {
+      "id": "glassmorphism",
+      "label": "Glassmorphism",
+      "aliases": [
+        "glass",
+        "glassmorphism",
+        "kaca",
+        "translucent"
+      ],
+      "signature": "Lapisan transparan atau blur yang menampakkan kedalaman.",
+      "watchout": "Uji kontras di atas semua latar yang benar-benar digunakan."
+    },
+    {
+      "id": "neumorphism",
+      "label": "Neumorphism",
+      "aliases": [
+        "neumorphic",
+        "neumorphism",
+        "soft ui"
+      ],
+      "signature": "Bayangan dan highlight menyatu dengan permukaan dasar.",
+      "watchout": "Cek batas kontrol, fokus, disabled, dan kontras."
+    },
+    {
+      "id": "skeuomorphic",
+      "label": "Skeuomorphic",
+      "aliases": [
+        "skeuomorphic",
+        "skeuomorphism"
+      ],
+      "signature": "Kontrol atau objek digital meniru sifat material/objek fisik.",
+      "watchout": "Metafora visual harus tetap mendukung perilaku sebenarnya."
+    },
+    {
+      "id": "organic-tactile",
+      "label": "Organic / tactile",
+      "aliases": [
+        "organic",
+        "organik",
+        "tactile",
+        "craft",
+        "warm"
+      ],
+      "signature": "Kontur organik, tekstur, atau material yang terasa taktil.",
+      "watchout": "Bedakan kesan material dari spesifikasi bahan."
+    },
+    {
+      "id": "flat-illustration",
+      "label": "Flat illustration",
+      "aliases": [
+        "flat",
+        "ilustrasi",
+        "illustration"
+      ],
+      "signature": "Bidang warna dan bentuk dua dimensi yang sederhana.",
+      "watchout": "Periksa konsistensi karakter dan skala detail."
+    },
+    {
+      "id": "isometric",
+      "label": "Isometric",
+      "aliases": [
+        "isometric",
+        "isometrik"
+      ],
+      "signature": "Objek disusun dengan proyeksi miring yang konsisten.",
+      "watchout": "Jangan mengklaim ketepatan sudut atau skala tanpa pengukuran."
+    },
+    {
+      "id": "3d-clay",
+      "label": "3D / clay",
+      "aliases": [
+        "clay",
+        "claymorphism",
+        "3d",
+        "3-d"
+      ],
+      "signature": "Volume, material, atau bentuk 3D yang bulat atau lunak.",
+      "watchout": "Tinjau kamera dan pencahayaan; jangan gunakan bentuk sebagai bukti teknik."
+    },
+    {
+      "id": "geometric-bauhaus",
+      "label": "Geometric / Bauhaus-inspired",
+      "aliases": [
+        "geometric",
+        "geometris",
+        "bauhaus"
+      ],
+      "signature": "Bentuk dasar, susunan modul, dan hubungan warna yang kuat.",
+      "watchout": "Label menjelaskan ciri visual, bukan membuktikan asal gerakan."
+    },
+    {
+      "id": "collage-grunge",
+      "label": "Collage / grunge",
+      "aliases": [
+        "collage",
+        "kolase",
+        "grunge",
+        "punk"
+      ],
+      "signature": "Potongan, lapisan, tekstur kasar, atau intervensi grafis.",
+      "watchout": "Pertahankan pusat perhatian dan keterbacaan."
+    },
+    {
+      "id": "monochrome",
+      "label": "Monochrome",
+      "aliases": [
+        "monochrome",
+        "monokrom",
+        "black white",
+        "hitam putih"
+      ],
+      "signature": "Warna terbatas dengan kontras value dan bentuk.",
+      "watchout": "Status penting memerlukan penanda selain warna."
+    },
+    {
+      "id": "gradient-mesh",
+      "label": "Gradient / mesh",
+      "aliases": [
+        "gradient",
+        "gradien",
+        "mesh"
+      ],
+      "signature": "Transisi warna luas sebagai bidang, cahaya, atau fokus.",
+      "watchout": "Jaga kualitas teks dan konsistensi warna semantik."
+    },
+    {
+      "id": "art-deco",
+      "label": "Art Deco-inspired",
+      "aliases": [
+        "art deco",
+        "deco"
+      ],
+      "signature": "Simetri, geometri dekoratif, atau ritme garis yang elegan.",
+      "watchout": "Jangan menetapkan periode atau asal karya tanpa sumber."
+    },
+    {
+      "id": "art-nouveau",
+      "label": "Art Nouveau-inspired",
+      "aliases": [
+        "art nouveau",
+        "nouveau"
+      ],
+      "signature": "Garis organik dekoratif, bentuk botani, atau kontur mengalir.",
+      "watchout": "Atribusi gerakan belum tentu terverifikasi."
+    },
+    {
+      "id": "japandi",
+      "label": "Japandi / restrained natural",
+      "aliases": [
+        "japandi",
+        "japanese minimal",
+        "scandinavian"
+      ],
+      "signature": "Ruang atau objek tertahan dengan proporsi tenang dan material alami yang tampak.",
+      "watchout": "Istilah gaya tidak membuktikan lokasi, asal, atau material."
+    },
+    {
+      "id": "industrial",
+      "label": "Industrial",
+      "aliases": [
+        "industrial",
+        "industri",
+        "raw material"
+      ],
+      "signature": "Material, struktur, sambungan, atau karakter utilitarian tampak.",
+      "watchout": "Desain produk industri tidak otomatis bergaya industrial."
+    },
+    {
+      "id": "dense-functional",
+      "label": "Dense / functional",
+      "aliases": [
+        "dense",
+        "functional",
+        "operational",
+        "padat",
+        "operasional"
+      ],
+      "signature": "Kepadatan informasi ditata lewat alignment, kelompok, dan peran kontrol.",
+      "watchout": "Screenshot tidak membuktikan efisiensi atau kemudahan pakai."
+    },
+    {
+      "id": "dark-ui",
+      "label": "Dark UI",
+      "aliases": [
+        "dark",
+        "gelap",
+        "dark mode"
+      ],
+      "signature": "Permukaan gelap dengan hierarki value dan aksen.",
+      "watchout": "Periksa kontras dan keadaan nyata; tema gelap bukan otomatis premium."
+    },
+    {
+      "id": "hand-drawn",
+      "label": "Hand-drawn",
+      "aliases": [
+        "hand drawn",
+        "handmade",
+        "sketch",
+        "gambar tangan"
+      ],
+      "signature": "Garis, lettering, atau tekstur dengan karakter tangan.",
+      "watchout": "Penampilan tidak membuktikan metode pembuatannya."
+    },
+    {
+      "id": "floral-botanical",
+      "label": "Floral / botanical",
+      "aliases": [
+        "floral",
+        "botanical",
+        "bunga",
+        "daun"
+      ],
+      "signature": "Motif atau ilustrasi bunga, daun, dan tumbuhan.",
+      "watchout": "Periksa repeat dan skala pada medium tujuan."
+    },
+    {
+      "id": "traditional-pattern",
+      "label": "Traditional-pattern cues",
+      "aliases": [
+        "traditional",
+        "tradisional",
+        "batik",
+        "kawung"
+      ],
+      "signature": "Motif berulang yang menampilkan ciri pola tradisional.",
+      "watchout": "Jangan mengarang asal budaya, makna, atau identitas pembuat."
+    }
+  ]
+}

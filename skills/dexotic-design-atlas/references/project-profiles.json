@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "notes": "Selection weights are editorial heuristics, not measured design-quality scores. Explicit user styles override preferred styles.",
+  "projects": [
+    {
+      "id": "pos-fnb",
+      "label": "Kasir / F&B",
+      "category_weights": {
+        "dashboard-saas": 5,
+        "mobile-ecommerce": 5,
+        "design-system-components": 4,
+        "mobile-fintech-utility": 2
+      },
+      "preferred_styles": [
+        "dense-functional",
+        "minimal"
+      ],
+      "component_examples": [
+        "Button",
+        "ProductCard",
+        "CartLine",
+        "OrderSummary",
+        "PaymentDialog",
+        "OfflineStatus"
+      ],
+      "icon_candidates": [
+        "Lucide",
+        "Tabler"
+      ],
+      "reference_keywords": [
+        "food",
+        "restaurant",
+        "cafe",
+        "menu",
+        "order",
+        "cart",
+        "receipt"
+      ]
+    },
+    {
+      "id": "saas-dashboard",
+      "label": "SaaS / admin dashboard",
+      "category_weights": {
+        "dashboard-saas": 5,
+        "design-system-components": 4,
+        "data-visualization-infographic": 2
+      },
+      "preferred_styles": [
+        "dense-functional",
+        "minimal"
+      ],
+      "component_examples": [
+        "FilterBar",
+        "DataTable",
+        "MetricSummary",
+        "Pagination",
+        "FormField",
+        "EmptyState"
+      ],
+      "icon_candidates": [
+        "Lucide",
+        "Tabler"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio / studio",
+      "category_weights": {
+        "web-landing-portfolio": 5,
+        "editorial-layout": 2,
+        "typography-posters": 2,
+        "branding-identity": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "ProjectPreview",
+        "ProjectIndex",
+        "CaseStudyHeader",
+        "MediaGallery",
+        "ContactLink"
+      ],
+      "icon_candidates": [
+        "Lucide",
+        "Phosphor"
+      ],
+      "reference_keywords": [
+        "portfolio",
+        "studio",
+        "project",
+        "work",
+        "gallery"
+      ]
+    },
+    {
+      "id": "marketing-landing",
+      "label": "Landing pemasaran",
+      "category_weights": {
+        "web-landing-portfolio": 5,
+        "social-campaign": 3,
+        "branding-identity": 2,
+        "illustration-icons": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "Hero",
+        "ProofSection",
+        "FeatureSection",
+        "PricingPlan",
+        "LeadForm"
+      ],
+      "icon_candidates": [
+        "Lucide",
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "ecommerce-web",
+      "label": "Toko web",
+      "category_weights": {
+        "web-ecommerce": 5,
+        "mobile-ecommerce": 2,
+        "packaging": 1,
+        "design-system-components": 2
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "ProductCard",
+        "VariantPicker",
+        "Price",
+        "CartLine",
+        "OrderSummary",
+        "CheckoutForm"
+      ],
+      "icon_candidates": [
+        "Lucide",
+        "Phosphor"
+      ],
+      "reference_keywords": [
+        "product",
+        "shop",
+        "store",
+        "commerce",
+        "catalog"
+      ]
+    },
+    {
+      "id": "mobile-commerce",
+      "label": "Belanja / pemesanan mobile",
+      "category_weights": {
+        "mobile-ecommerce": 5,
+        "mobile-app-flows": 2,
+        "design-system-components": 2
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "ProductTile",
+        "CartLine",
+        "QuantityStepper",
+        "BottomBar",
+        "OrderSummary"
+      ],
+      "icon_candidates": [
+        "Phosphor",
+        "Lucide"
+      ],
+      "reference_keywords": [
+        "product",
+        "shop",
+        "shopping",
+        "cart",
+        "checkout",
+        "food"
+      ]
+    },
+    {
+      "id": "mobile-utility",
+      "label": "Booking / utilitas mobile",
+      "category_weights": {
+        "mobile-fintech-utility": 5,
+        "mobile-app-flows": 3,
+        "design-system-components": 2
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "ListItem",
+        "SearchField",
+        "FilterSheet",
+        "DateSelection",
+        "Confirmation"
+      ],
+      "icon_candidates": [
+        "Lucide",
+        "Phosphor"
+      ],
+      "reference_keywords": [
+        "booking",
+        "hotel",
+        "travel",
+        "task",
+        "fitness",
+        "calendar"
+      ]
+    },
+    {
+      "id": "fintech",
+      "label": "Produk keuangan",
+      "category_weights": {
+        "mobile-fintech-utility": 5,
+        "dashboard-saas": 3,
+        "design-system-components": 2
+      },
+      "preferred_styles": [
+        "dense-functional",
+        "minimal"
+      ],
+      "component_examples": [
+        "BalanceSummary",
+        "TransactionRow",
+        "AmountField",
+        "Confirmation",
+        "Status"
+      ],
+      "icon_candidates": [
+        "Lucide",
+        "Tabler"
+      ],
+      "reference_keywords": [
+        "bank",
+        "banking",
+        "finance",
+        "payment",
+        "balance",
+        "transaction"
+      ]
+    },
+    {
+      "id": "education-lms",
+      "label": "Pendidikan / LMS",
+      "category_weights": {
+        "mobile-app-flows": 4,
+        "dashboard-saas": 3,
+        "mobile-fintech-utility": 2,
+        "illustration-icons": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "CourseCard",
+        "LessonNavigation",
+        "Progress",
+        "AssignmentState",
+        "FormField"
+      ],
+      "icon_candidates": [
+        "Phosphor",
+        "Lucide"
+      ],
+      "reference_keywords": [
+        "education",
+        "course",
+        "learning",
+        "lesson",
+        "student",
+        "progress"
+      ]
+    },
+    {
+      "id": "brand-identity",
+      "label": "Identitas merek",
+      "category_weights": {
+        "branding-identity": 5,
+        "typography-posters": 2,
+        "packaging": 1,
+        "social-campaign": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "LogoSystem",
+        "TypeRoles",
+        "ColorRoles",
+        "LayoutRules"
+      ],
+      "icon_candidates": []
+    },
+    {
+      "id": "poster-campaign",
+      "label": "Poster / kampanye",
+      "category_weights": {
+        "typography-posters": 5,
+        "social-campaign": 5,
+        "illustration-icons": 2
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "HeadlineTreatment",
+        "MessageHierarchy",
+        "CampaignFormat"
+      ],
+      "icon_candidates": [
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Kemasan",
+      "category_weights": {
+        "packaging": 5,
+        "branding-identity": 3,
+        "illustration-icons": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "LabelSystem",
+        "VariantSystem",
+        "InformationPanel"
+      ],
+      "icon_candidates": []
+    },
+    {
+      "id": "editorial-book",
+      "label": "Buku / editorial / slide",
+      "category_weights": {
+        "editorial-layout": 5,
+        "typography-posters": 3,
+        "data-visualization-infographic": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "PageGrid",
+        "TypeRoles",
+        "Caption",
+        "ChapterOpening"
+      ],
+      "icon_candidates": [
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "illustration",
+      "label": "Ilustrasi / ikon",
+      "category_weights": {
+        "illustration-icons": 5,
+        "social-campaign": 1,
+        "fashion-textile-pattern": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "ShapeLanguage",
+        "StrokeRules",
+        "ScaleRules"
+      ],
+      "icon_candidates": [
+        "Phosphor",
+        "Lucide"
+      ]
+    },
+    {
+      "id": "motion-ad",
+      "label": "Motion / iklan video",
+      "category_weights": {
+        "motion-kinetic-typography": 5,
+        "3d-cgi-art-direction": 3,
+        "typography-posters": 2,
+        "social-campaign": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "Scene",
+        "Transition",
+        "TypeAnimation",
+        "EndCard"
+      ],
+      "icon_candidates": []
+    },
+    {
+      "id": "product-3d",
+      "label": "3D / art direction produk",
+      "category_weights": {
+        "3d-cgi-art-direction": 5,
+        "industrial-product-design": 2,
+        "packaging": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "MaterialPalette",
+        "LightRig",
+        "CameraLanguage"
+      ],
+      "icon_candidates": []
+    },
+    {
+      "id": "product-industrial",
+      "label": "Produk fisik",
+      "category_weights": {
+        "industrial-product-design": 5,
+        "3d-cgi-art-direction": 1,
+        "interior-retail-exhibition": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "FormLanguage",
+        "MaterialPalette",
+        "ControlLayout"
+      ],
+      "icon_candidates": []
+    },
+    {
+      "id": "interior-retail",
+      "label": "Interior / retail / pameran",
+      "category_weights": {
+        "interior-retail-exhibition": 5,
+        "architecture-landscape": 2,
+        "industrial-product-design": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "SpatialZones",
+        "DisplaySystem",
+        "MaterialPalette",
+        "Signage"
+      ],
+      "icon_candidates": []
+    },
+    {
+      "id": "architecture",
+      "label": "Arsitektur / lanskap",
+      "category_weights": {
+        "architecture-landscape": 5,
+        "interior-retail-exhibition": 2
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "Massing",
+        "SpatialSequence",
+        "MaterialPalette"
+      ],
+      "icon_candidates": []
+    },
+    {
+      "id": "fashion-textile",
+      "label": "Fashion / tekstil",
+      "category_weights": {
+        "fashion-textile-pattern": 5,
+        "illustration-icons": 2
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "MotifFamily",
+        "RepeatRules",
+        "Colorways"
+      ],
+      "icon_candidates": []
+    },
+    {
+      "id": "infographic",
+      "label": "Infografis / data",
+      "category_weights": {
+        "data-visualization-infographic": 5,
+        "dashboard-saas": 2,
+        "editorial-layout": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "ChartEncoding",
+        "Legend",
+        "Annotation",
+        "SourceNote"
+      ],
+      "icon_candidates": [
+        "Tabler",
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "design-system",
+      "label": "Komponen / design system",
+      "category_weights": {
+        "design-system-components": 5,
+        "dashboard-saas": 1,
+        "mobile-app-flows": 1
+      },
+      "preferred_styles": [],
+      "component_examples": [
+        "Tokens",
+        "Button",
+        "Input",
+        "FormField",
+        "Dialog",
+        "IconButton"
+      ],
+      "icon_candidates": [
+        "Lucide",
+        "Heroicons"
+      ]
+    }
+  ]
+}

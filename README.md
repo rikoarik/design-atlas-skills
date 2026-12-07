@@ -128,6 +128,16 @@ python3 -m pip install -r skills/dexotic-design-atlas/requirements.txt
 
 Read [the collection workflow](skills/dexotic-design-atlas/references/collection-workflow.md) before adding references. The collector accepts explicitly supplied public Pin/image URLs; it does not log into Pinterest or crawl every board.
 
+## Restore missing images
+
+Normal installations include the images. If a local checkout has lost some image files, restore the missing files from their recorded public source URLs:
+
+```bash
+python3 tools/restore_assets.py
+```
+
+The restorer requires the original SHA-256 and byte size to match before accepting a download. It skips existing valid files and refuses to overwrite a changed existing image. If a source has disappeared or changed, it reports failure instead of silently substituting another image.
+
 ## Update
 
 For Skills CLI installations, follow its [update workflow](https://github.com/vercel-labs/skills/blob/main/docs/commands.md):
@@ -150,6 +160,7 @@ For the Python fallback, pull the repository with `git pull --ff-only`, back up 
 | `skills/dexotic-design-atlas/scripts/` | Catalog, recommendations, collection, and annotation utilities |
 | `tools/install.py` | Python full-folder installer |
 | `tools/validate.py` | Package integrity and reference checks |
+| `tools/restore_assets.py` | Restore missing source images only when their recorded checksums match |
 | `docs/compatibility.md` | Verified installation paths, requirements, and limits |
 | `THIRD_PARTY_NOTICES.md` | Source-image provenance and rights boundaries |
 

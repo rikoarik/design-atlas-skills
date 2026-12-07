@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "purpose": "Fill from the actual brief and inspected references; do not ship empty placeholders.",
+  "project": {
+    "type": null,
+    "stack_from_existing_project": null,
+    "audience": null,
+    "primary_task": null,
+    "constraints": []
+  },
+  "direction": {
+    "chosen_styles": [],
+    "rationale": null,
+    "reference_ids": [],
+    "observed_principles": [],
+    "adaptations": []
+  },
+  "foundations": {
+    "color_roles": {
+      "canvas": null,
+      "surface": null,
+      "text": null,
+      "text_muted": null,
+      "border": null,
+      "action": null,
+      "focus": null,
+      "success": null,
+      "warning": null,
+      "danger": null
+    },
+    "type_roles": {
+      "display": null,
+      "heading": null,
+      "body": null,
+      "label": null,
+      "data": null
+    },
+    "spacing_scale": [],
+    "radius_roles": {},
+    "elevation_roles": {},
+    "motion_roles": {}
+  },
+  "components": {
+    "reuse_existing": [],
+    "primitives_to_add_or_change": [],
+    "composites_to_add_or_change": [],
+    "domain_components": [],
+    "states_to_check": []
+  },
+  "icons": {
+    "family": null,
+    "reason": null,
+    "weight_or_stroke": null,
+    "size_roles": {},
+    "icon_only_label_rule": "Put an accessible name on the semantic control; hide redundant decorative shapes."
+  },
+  "validation": {
+    "real_content_cases": [],
+    "viewports_or_formats": [],
+    "interaction_cases": [],
+    "anti_slop_changes": [],
+    "observed_results": [],
+    "remaining_limits": []
+  }
+}

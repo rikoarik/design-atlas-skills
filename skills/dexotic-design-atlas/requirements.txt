@@ -1,0 +1,2 @@
+# Optional: only needed for contact sheets and new image collection.
+Pillow>=10.0

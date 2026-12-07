@@ -1,0 +1,8 @@
+interface:
+  display_name: "Dexotic Design Atlas"
+  short_description: "Visual references, anti-slop UI, reusable components, and icons"
+  default_prompt: "Use $dexotic-design-atlas to choose a design direction for my project, inspect relevant references, and apply reusable components and a consistent icon family."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true
