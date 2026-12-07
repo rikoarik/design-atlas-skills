@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the complete design skill into a local AI harness (Python 3.10+).
 
-This offline fallback preserves the entire skill folder, including its images.
+This offline installer copies skill instructions and metadata, excluding optional image caches.
 It does not grant project trust, modify harness settings, or replace an existing
 installation. To update a copy made by this installer, move the existing copy
 to a backup location before running this installer again.
@@ -17,6 +17,7 @@ import shutil
 import sys
 import tempfile
 from typing import Mapping, Sequence
+from urllib.parse import urlsplit
 
 SKILL_NAME = "dexotic-design-atlas"
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -77,7 +78,7 @@ def resolve_targets(
 
 
 def validate_source(source: Path) -> dict[str, int]:
-    """Check portable metadata and every catalogued local asset before copying."""
+    """Validate package metadata, with optional local assets for legacy bundles."""
     source = source.resolve()
     if not source.is_dir() or source.name != SKILL_NAME:
         raise InstallError(f"Expected a source directory named {SKILL_NAME}")
@@ -96,6 +97,8 @@ def validate_source(source: Path) -> dict[str, int]:
     records = catalog.get("references") if isinstance(catalog, dict) else None
     if not isinstance(records, list) or not records:
         raise InstallError("Catalog has no references")
+    delivery = source / "references/asset-sources.json"
+    remote = delivery.is_file() and json.loads(delivery.read_text(encoding="utf-8")).get("mode") == "remote-on-demand"
     image_paths = set()
     for record in records:
         raw = record.get("local_path") if isinstance(record, dict) else None
@@ -105,10 +108,20 @@ def validate_source(source: Path) -> dict[str, int]:
         if relative.is_absolute() or ".." in relative.parts or "\\" in raw:
             raise InstallError(f"Unsafe catalog path: {raw}")
         path = source.joinpath(*relative.parts).resolve()
-        if not path.is_relative_to(source) or not path.is_file():
+        if not path.is_relative_to(source):
+            raise InstallError(f"Missing or unsafe catalog image: {raw}")
+        if remote:
+            if not re.fullmatch(r"assets/images/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:jpg|jpeg|png|webp|gif)", raw, re.I):
+                raise InstallError(f"Unsafe catalog path: {raw}")
+            url = urlsplit(record.get("downloaded_image_url") or record.get("image_url") or "")
+            if url.scheme != "https" or url.hostname != "i.pinimg.com" or url.username or url.password or url.port not in (None, 443):
+                raise InstallError(f"Invalid remote image URL: {raw}")
+            if type(record.get("byte_size")) is not int or not 0 < record["byte_size"] <= 12 * 1024 * 1024 or not re.fullmatch(r"[0-9a-f]{64}", record.get("sha256") or ""):
+                raise InstallError(f"Invalid remote image metadata: {raw}")
+        elif not path.is_file():
             raise InstallError(f"Missing or unsafe catalog image: {raw}")
         image_paths.add(raw)
-    return {"references": len(records), "images": len(image_paths)}
+    return {"references": len(records), "images": 0 if remote else len(image_paths), "remote_references": len(image_paths) if remote else 0}
 
 
 def preflight(source: Path, targets: Sequence[Path]) -> list[Path]:
@@ -149,11 +162,12 @@ def install(source: Path, targets: Sequence[Path], *, dry_run: bool = False) -> 
             target.parent.mkdir(parents=True, exist_ok=True)
             stage_root = Path(tempfile.mkdtemp(prefix=f".{SKILL_NAME}-stage-", dir=target.parent))
             stages.append((stage_root, target))
-            shutil.copytree(
-                source,
-                stage_root / SKILL_NAME,
-                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".pytest_cache"),
-            )
+            def ignore_cache(directory, names):
+                ignored = set(shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".pytest_cache")(directory, names))
+                if summary["remote_references"] and Path(directory).resolve() == source / "assets":
+                    ignored.add("images")
+                return ignored
+            shutil.copytree(source, stage_root / SKILL_NAME, ignore=ignore_cache)
         for stage_root, target in stages:
             # Reserve the destination exclusively, avoiding rename() replacing
             # even an empty directory created by another installer meanwhile.

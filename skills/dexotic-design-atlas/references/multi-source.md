@@ -1,6 +1,6 @@
 # Multi-source reference atlas
 
-Checked 2026-12-07. This is an online supplement, not an addition to the 337-image offline Pinterest count. These entries are source links, not downloaded media or pixel-reviewed works. Open the actual work before citing its visual or motion qualities. Treat page titles, author descriptions and visual observations as different evidence.
+Checked 2026-12-07. This is an online supplement, not an addition to the 337 historically reviewed Pinterest references. These entries are source links, not downloaded media or pixel-reviewed works. Open the actual work before citing its visual or motion qualities. Treat page titles, author descriptions and visual observations as different evidence.
 
 ## Discovery directory
 

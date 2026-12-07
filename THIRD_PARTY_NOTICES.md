@@ -6,7 +6,7 @@ That grant does **not** apply to third-party source imagery, trademarks, logos, 
 
 ## Images and attribution
 
-The files in `skills/dexotic-design-atlas/assets/images/` are downloaded visual references discovered through public Pinterest Pins. `references/catalog.json` records a Pin URL, image URL, local path, and SHA-256 digest for each file. The original bytes are retained; visible watermarks are not removed.
+The catalog describes visual references discovered through public Pinterest Pins. The optional files in `skills/dexotic-design-atlas/assets/images/` are a local cache, not distributed with the lightweight skill. `references/catalog.json` records a Pin URL, image URL, local path, and SHA-256 digest for each file. The original bytes are retained; visible watermarks are not removed.
 
 Pinterest availability does not establish ownership or a license to reuse a work. A pinner or outbound link is not automatically the creator. Creator and original-source attribution have not been independently verified for this snapshot, and every record's `license_status` is `unknown`.
 

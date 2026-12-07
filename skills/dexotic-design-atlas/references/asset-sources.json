@@ -1,0 +1,5 @@
+{
+  "mode": "remote-on-demand",
+  "snapshot_base": "https://raw.githubusercontent.com/rikoarik/design-atlas-skills/7a89ece4a728e08fe5d58684b57f7d4bb53ba4f8/skills/dexotic-design-atlas/",
+  "cache_path": "assets/images/"
+}

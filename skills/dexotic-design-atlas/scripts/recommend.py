@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import sys
 from catalog import expanded
+from reference_assets import metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,7 +72,11 @@ def run(args):
         if not isinstance(relative, str):
             continue
         path = (root / relative).resolve()
-        if not path.is_relative_to(root) or not path.is_file():
+        if not path.is_relative_to(root):
+            continue
+        try:
+            metadata(record)
+        except ValueError:
             continue
         weight = category_weights.get(record.get("category_slug"), 0)
         if not weight:
@@ -121,7 +126,9 @@ def run(args):
             "id": record["id"], "title": record.get("title"),
             "selection_role": "structure_anchor" if record.get("category_slug") in primary and record.get("reference_kind") not in {"moodboard", "video_thumbnail", "sparse_motion_frame", "concept_art"} and record.get("reference_scope") not in {"illustrative-concept", "moodboard", "video-thumbnail"} else "supporting_direction",
             "category_slug": record["category_slug"], "style_tags": record.get("style_tags", []),
-            "local_path": record["local_path"], "pinterest_url": record.get("pinterest_url"),
+            "local_path": record["local_path"], "cached": (root / record["local_path"]).is_file(),
+            "remote_image_url": metadata(record)[3][0], "snapshot_url": metadata(record)[3][-1],
+            "pinterest_url": record.get("pinterest_url"),
             "why_selected": reasons, "visual_review": record.get("visual_review"),
             "usage": record.get("usage"), "license_status": record.get("license_status"),
             "reference_kind": record.get("reference_kind"), "curation_flags": record.get("curation_flags", []),
@@ -136,7 +143,7 @@ def run(args):
         "results": results,
         "component_examples": profile["component_examples"],
         "icon_candidates": profile["icon_candidates"],
-        "next_step": "Buka gambar terpilih pada ukuran memadai; pilih arah berdasarkan isi proyek. Periksa anti-slop-ui.md, reusable-components.md, dan iconography.md untuk implementasi.",
+        "next_step": "Ambil hanya ID terpilih melalui scripts/reference_assets.py --ids, lalu buka gambar pada ukuran memadai; pilih arah berdasarkan isi proyek. Periksa anti-slop-ui.md, reusable-components.md, dan iconography.md untuk implementasi.",
         "limitation": "Urutan memakai heuristik editorial. Ia tidak membuktikan mutu UX, interaktivitas, lisensi produksi, atau kelengkapan gaya. Jika hasil kosong atau tanpa jangkar struktur, cari referensi yang lebih tepat.",
     })
     return 0
