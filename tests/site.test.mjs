@@ -46,3 +46,14 @@ test("localized search aliases can match translated category names",()=>{
  const found=filterReferences(refs,{query:"identitas merek",category:"branding-identity",style:"",savedOnly:false},[],r=>[categoryLabel(r.category,r.category,"id")]);
  assert.ok(found.length>0);assert.ok(found.every(r=>r.category==="branding-identity"));
 });
+
+import {filterOnline,validateOnline} from "../lib/online-gallery.ts";
+const extended=validateOnline(JSON.parse(readFileSync(new URL("../skills/dexotic-design-atlas/references/online-gallery.json",import.meta.url),"utf8")).entries);
+test("extended online gallery has distinct design and motion references",()=>{
+ assert.equal(extended.length,78);
+ assert.equal(extended.filter(e=>e.kind==="design").length,33);
+ assert.equal(extended.filter(e=>e.kind==="motion").length,45);
+ assert.equal(extended.filter(e=>e.evidence==="thumbnail-reviewed").length,14);
+ const filtered=filterOnline(extended,{query:"",kind:"motion",provider:"",group:"",tech:"GSAP",style:""});
+ assert.ok(filtered.length>=10&&filtered.every(e=>e.kind==="motion"&&e.technologies.includes("GSAP")));
+});

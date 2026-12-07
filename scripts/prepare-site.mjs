@@ -57,6 +57,7 @@ for (let i=0;i<catalog.references.length;i+=8) {
   }));
 }
 await cp(join(root,"assets/gallery.html"),join(dest,"gallery.html"));
+await cp(join(root,"assets/online-gallery.html"),join(dest,"online-gallery.html"));
 await cp(join(root,"assets/icon.svg"),join(dest,"icon.svg"));
 await cp(join(root,"assets/examples"),join(dest,"examples"),{recursive:true});
 console.log("Atlas: prepared "+catalog.references.length+" source images and thumbnails.");

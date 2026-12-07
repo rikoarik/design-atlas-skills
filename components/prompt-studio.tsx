@@ -6,10 +6,11 @@ import { useAtlasStore } from "@/lib/store";
 import {localizeBrief,localizePreset,projectLabels,styleLabels} from "@/lib/i18n";
 import {useLocale} from "./use-locale";
 import {CustomSelect} from "./custom-select";
+import type {OnlineEntry} from "@/lib/online-gallery";
 
 import { CopyButton,SectionHead } from "./ui";
 const initial:PromptOptions={project:presets[0].project,style:presets[0].style,deliverable:presets[0].deliverable,motion:presets[0].motion,brief:presets[0].brief,language:"en",icons:"auto",anti:true,reuse:true,external:true};
-export function PromptStudio({refs,projects,styles}:{refs:Reference[];projects:Profile[];styles:Profile[]}){
+export function PromptStudio({refs,projects,styles,online}:{refs:Reference[];projects:Profile[];styles:Profile[];online:OnlineEntry[]}){
   const {locale,t}=useLocale();
   const [options,setOptions]=useState<PromptOptions>(()=>({...initial,language:locale,brief:localizePreset(presets[0],locale).brief})),[preset,setPreset]=useState(0);
   const [draftReady,setDraftReady]=useState(false);
@@ -33,7 +34,7 @@ export function PromptStudio({refs,projects,styles}:{refs:Reference[];projects:P
   },[projects,styles]);
   useEffect(()=>{if(draftReady)try{sessionStorage.setItem("dexotic-atlas-prompt-v1",JSON.stringify(options))}catch{/* Optional local persistence. */}},[options,draftReady]);
   const selectedIds=useAtlasStore(s=>s.selected),toggle=useAtlasStore(s=>s.toggleSelected),clear=useAtlasStore(s=>s.clearSelected);
-  const selected=useMemo(()=>refs.filter(r=>selectedIds.includes(r.id)),[refs,selectedIds]);
+  const selected=useMemo(()=>[...refs.filter(r=>selectedIds.includes(r.id)),...online.filter(r=>selectedIds.includes(r.id)).map(r=>({id:r.id,title:r.title,source:r.url,evidence:r.evidence}))],[refs,online,selectedIds]);
   const prompt=useMemo(()=>makePrompt(options,projectLabels(projects,options.language),styleLabels(styles,options.language),selected),[options,projects,styles,selected]);
   function change<K extends keyof PromptOptions>(key:K,value:PromptOptions[K]){setOptions(s=>({...s,[key]:value,...(key==="language"?{brief:localizeBrief(s.brief,presets,value as PromptOptions["language"])}:{})}));setPreset(-1)}
   function download(){const u=URL.createObjectURL(new Blob([prompt],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="dexotic-design-prompt.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}

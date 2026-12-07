@@ -1,0 +1,1188 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-07",
+  "policy": "External links and observed thumbnails only. Do not infer live motion, UX quality, copyright clearance, or source-code access. New entries are distinct from the checksum-backed Pinterest catalog.",
+  "entries": [
+    {
+      "id": "web-teamwork-graph",
+      "title": "Teamwork Graph",
+      "kind": "design",
+      "group": "landing-saas",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/teamwork-graph/",
+      "focus": "Hero gelap dengan diagram hubungan sebagai visual utama; gunakan diagram untuk menjelaskan konsep produk, bukan ornamen.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/teamworkgraph-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "dark-ui",
+        "typography-led"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-tokens",
+      "title": "Tokens Studio",
+      "kind": "design",
+      "group": "landing-saas",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/tokens/",
+      "focus": "Headline padat, UI produk di tengah, kartu token berwarna di sekelilingnya; hierarki antara demonstrasi dan detail fitur.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/tokens-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "playful",
+        "typography-led"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-greptile",
+      "title": "Greptile",
+      "kind": "design",
+      "group": "landing-saas",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/greptile/",
+      "focus": "Grid tipis, ilustrasi hewan bergaya cetak, blok penjelasan teknis; padukan karakter grafis dengan urutan informasi.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/greptile-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "editorial",
+        "collage-grunge"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-quoti",
+      "title": "Quoti",
+      "kind": "design",
+      "group": "landing-saas",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/quoti/",
+      "focus": "Foto pekerjaan nyata, headline condensed, tepi kertas sobek, kartu masalah; jadikan konteks pengguna sebagai narasi hero.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/getquoti-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "typography-led",
+        "collage-grunge"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-nuraform",
+      "title": "Nuraform",
+      "kind": "design",
+      "group": "landing-saas",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/nuraform/",
+      "focus": "Hero coral dengan foto berbentuk lingkaran, tipografi serif, blok putih longgar; kontras komposisi antar section.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/nuraform-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "playful",
+        "gradient-mesh"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-granola",
+      "title": "Granola",
+      "kind": "design",
+      "group": "landing-saas",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/granola-2/",
+      "focus": "Ruang putih, tipografi serif, perbandingan dua panel produk; tunjukkan perubahan sebelum dan sesudah dengan UI.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/granola-2-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "minimal",
+        "editorial"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-monolog",
+      "title": "Monolog",
+      "kind": "design",
+      "group": "portfolio",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/monolog/",
+      "focus": "Wordmark besar, latar gelap, teks dua kolom tidak simetris; identitas tipografi sebagai anchor.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/bymonolog-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "dark-ui",
+        "typography-led"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-gianluca-patti",
+      "title": "Gianluca Patti",
+      "kind": "design",
+      "group": "portfolio",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/gianluca-patti/",
+      "focus": "Ilustrasi garis monokrom, aksen ungu, blok karya berselang-seling; struktur portofolio berkarakter tanpa grid kartu seragam.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/glcpatti-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "playful",
+        "hand-drawn"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-garriock",
+      "title": "Garriock & Co.",
+      "kind": "design",
+      "group": "portfolio",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/garriock/",
+      "focus": "Wordmark serif sangat besar, ruang hitam luas dan statement di tengah; ritme ruang antara identitas dan karya.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/garriock-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "minimal",
+        "luxury-refined",
+        "monochrome"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-foulplay",
+      "title": "Foulplay",
+      "kind": "design",
+      "group": "commerce",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/usefoulplay/",
+      "focus": "Kemasan magenta menonjol pada bidang hitam, disusul foto detail biru; gunakan warna produk sebagai fokus.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/usefoulplay-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "dark-ui",
+        "futuristic-cyber"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-heyato",
+      "title": "Heyato",
+      "kind": "design",
+      "group": "commerce",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/heyato/",
+      "focus": "Foto perangkat dalam ruang rumah, potongan pengalaman manusia, section krem; jelaskan produk fisik melalui konteks pemakaian.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/heyato-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "editorial",
+        "organic-tactile"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-make-good",
+      "title": "Make Good",
+      "kind": "design",
+      "group": "commerce",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/mk/",
+      "focus": "Kolase produk dan fotografi fashion, headline bold, layout asimetris; pisahkan narasi kampanye dari akses belanja.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/mk-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "collage-grunge",
+        "typography-led"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-janet",
+      "title": "JANET & JANET",
+      "kind": "design",
+      "group": "commerce",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/janetandjanet/",
+      "focus": "Foto fashion besar, teks display, deretan produk dalam grid; kontras editorial dan katalog.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/janetandjanet-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "editorial",
+        "typography-led"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-busy-bee",
+      "title": "Busy Bee Honey",
+      "kind": "design",
+      "group": "commerce",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/busybeehoney/",
+      "focus": "Tipografi display retro, kemasan madu dominan, blok kuning dan foto makro; bangun cerita asal produk.",
+      "preview": "https://cdn.lapa.ninja/assets/images/1x/busybeehoney-thumb.jpg",
+      "evidence": "thumbnail-reviewed",
+      "style_tags": [
+        "retro-vintage",
+        "typography-led"
+      ],
+      "technologies": []
+    },
+    {
+      "id": "web-seth-lukin",
+      "title": "Seth Lukin",
+      "kind": "design",
+      "group": "portfolio",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/seth-lukin/",
+      "focus": "Portofolio UX, visual dan motion; periksa pemilihan karya dan transisi.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "web-max-milkin",
+      "title": "Max Milkin",
+      "kind": "design",
+      "group": "portfolio",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/max-milkin-2/",
+      "focus": "Portofolio creative developer; periksa navigasi karya dan hierarki.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "web-sebaprt",
+      "title": "Sebastiano Pierotti",
+      "kind": "design",
+      "group": "portfolio",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/sebaprt/",
+      "focus": "Portofolio art direction dan interaction; buka situs untuk menilai motion.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "web-mud",
+      "title": "mud",
+      "kind": "design",
+      "group": "commerce",
+      "provider": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/post/moremud/",
+      "focus": "Brand produk hewan peliharaan; periksa product story dan struktur toko.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-pos-rahman",
+      "title": "Restaurant POS — Atikur Rahman",
+      "kind": "design",
+      "group": "dashboard",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/27321876-Restaurant-POS-Dashboard-UI-Design",
+      "focus": "Kandidat tiga panel pesanan, menu dan ringkasan pembayaran.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-pos-rexnor",
+      "title": "Restaurant POS — Rexnor",
+      "kind": "design",
+      "group": "dashboard",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/27820263-Restaurant-POS-System-Dashboard-UI-Design",
+      "focus": "Kandidat status pesanan, kategori menu, quantity dan checkout.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-pos-azmir",
+      "title": "Restaurant POS — Azmir Sheikh",
+      "kind": "design",
+      "group": "dashboard",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/26270928-Restaurant-POS-Dashboard",
+      "focus": "Kandidat ringkasan operasi, pelacakan pesanan dan meja.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-pos-ali",
+      "title": "Restaurant POS — Mohammad Ali",
+      "kind": "design",
+      "group": "dashboard",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/27031106-Restaurant-POS-Dashboard-UI",
+      "focus": "Kandidat alur order dan checkout; bukan produk teruji.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-food-nahid",
+      "title": "Food Delivery — Ismail Nahid",
+      "kind": "design",
+      "group": "mobile",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/27577041-Food-Delivery-Mobile-App-Ui",
+      "focus": "Konsep discovery restoran dan tracking pesanan.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-food-tanim",
+      "title": "Food Delivery — Tanimur Rahman",
+      "kind": "design",
+      "group": "mobile",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/27151572-Food-Delivery-Mobile-App-UI-Design",
+      "focus": "Kandidat pemesanan makanan dari discovery sampai tracking.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-food-ali",
+      "title": "Food Delivery — Mohammad Ali",
+      "kind": "design",
+      "group": "mobile",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/27317233-Food-Delivery-Mobile-App-UI",
+      "focus": "Kandidat browsing dan order mobile.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-food-natalia",
+      "title": "Food Delivery — Natalia",
+      "kind": "design",
+      "group": "mobile",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/22464325-Food-Delivery-Mobile-App-UI",
+      "focus": "Kandidat pencarian makanan dan pemesanan.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-food-shozib",
+      "title": "Food Delivery — Shozib Uddin",
+      "kind": "design",
+      "group": "mobile",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/27184712-Food-Delivery-Mobile-App-UI",
+      "focus": "Eksplorasi UI delivery mobile.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "ui-fintech-alam",
+      "title": "Fintech Banking — Nure Alam",
+      "kind": "design",
+      "group": "mobile",
+      "provider": "Dribbble",
+      "url": "https://dribbble.com/shots/27515887-Fintech-Banking-Mobile-App-UI-Design",
+      "focus": "Kandidat saldo, biller, kartu virtual dan riwayat transaksi.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "brand-lunello",
+      "title": "Lunello — Visual Identity & Packaging",
+      "kind": "design",
+      "group": "branding",
+      "provider": "Behance",
+      "url": "https://www.behance.net/gallery/248635223/Visual-Identity-Packaging-Design",
+      "focus": "Studi kasus identitas, kemasan dan penerapan merek menurut deskripsi kreator.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "brand-dryp",
+      "title": "DRYP — Streetwear Packaging",
+      "kind": "design",
+      "group": "branding",
+      "provider": "Behance",
+      "url": "https://www.behance.net/gallery/255280991/DRYP-Streetwear-Packaging-Brand-Identity",
+      "focus": "Konsep kemasan streetwear; periksa sistem grafis lintas label, stiker dan kotak.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "web-edolus",
+      "title": "EDOLUS",
+      "kind": "design",
+      "group": "3d",
+      "provider": "Awwwards",
+      "url": "https://www.awwwards.com/sites/edolus",
+      "focus": "Kandidat storytelling WebGL untuk infrastruktur AI; sumber menandai GSAP dan GLSL.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "WebGL"
+      ]
+    },
+    {
+      "id": "web-rndm",
+      "title": "RNDM Design Studio",
+      "kind": "design",
+      "group": "portfolio",
+      "provider": "Awwwards",
+      "url": "https://www.awwwards.com/sites/rndm-design-studio",
+      "focus": "Kandidat website studio dari kategori animation; buka karya untuk menilai urutan motion.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "web-depth",
+      "title": "Depth — 3D Studio for Figma",
+      "kind": "design",
+      "group": "3d",
+      "provider": "Awwwards",
+      "url": "https://www.awwwards.com/sites/depth-3d-studio-for-figma",
+      "focus": "Kandidat landing produk 3D; periksa visualisasi dan framing produk.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": []
+    },
+    {
+      "id": "mot-gsap-magnetic-button-overwrite-modes",
+      "title": "Magnetic button",
+      "kind": "motion",
+      "group": "interaction",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/demo/magnetic-button-overwrite-modes/",
+      "focus": "Feedback pointer dengan batas gerak; tombol harus tetap mudah ditarget.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-proximity-scale-grid",
+      "title": "Proximity scale grid",
+      "kind": "motion",
+      "group": "interaction",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/demo/proximity-scale-grid/",
+      "focus": "Skala berdasarkan jarak pointer untuk galeri eksplorasi.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-cursor-tracking-image-preview",
+      "title": "Cursor-tracking image preview",
+      "kind": "motion",
+      "group": "gallery",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/demo/cursor-tracking-image-preview/",
+      "focus": "Preview karya pada hover; sediakan klik atau fokus sebagai alternatif.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-macos-dock-effect",
+      "title": "Dock magnification",
+      "kind": "motion",
+      "group": "interaction",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/demo/macos-dock-effect/",
+      "focus": "Penekanan item navigasi; jaga area klik stabil.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-velocity-skew",
+      "title": "Velocity skew",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/demo/velocity-skew/",
+      "focus": "Respons terhadap kecepatan scroll; batasi distorsi dan sediakan fallback.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-card-stack",
+      "title": "Card stack",
+      "kind": "motion",
+      "group": "gallery",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/demo/card-stack/",
+      "focus": "Studi perpindahan identitas kartu; hindari menyembunyikan isi penting.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-scrubbed-bento-gallery",
+      "title": "Scrubbed bento gallery",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/demo/scrubbed-bento-gallery/",
+      "focus": "Progress visual mengikuti scroll; pertahankan urutan baca.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-infinite-card-slider",
+      "title": "Infinite card slider",
+      "kind": "motion",
+      "group": "gallery",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/demo/infinite-card-slider/",
+      "focus": "Carousel looping; pertimbangkan tombol navigasi dan posisi fokus.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-scrolltrigger",
+      "title": "ScrollTrigger demo collection",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/plugin/scrolltrigger/",
+      "focus": "Rujukan untuk pin, scrub dan trigger; pilih satu pola sesuai kebutuhan.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-splittext",
+      "title": "SplitText demo collection",
+      "kind": "motion",
+      "group": "text",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/plugin/splittext/",
+      "focus": "Rujukan reveal kata/baris; perhatikan pembacaan screen reader.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-gsap-flip",
+      "title": "Flip demo collection",
+      "kind": "motion",
+      "group": "layout",
+      "provider": "GSAP Demo Hub",
+      "url": "https://demos.gsap.com/plugin/flip/",
+      "focus": "Rujukan perubahan layout dan shared element.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-motion-react-skeleton-shimmer",
+      "title": "Skeleton shimmer",
+      "kind": "motion",
+      "group": "feedback",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/react-skeleton-shimmer",
+      "focus": "Loading state saja; hentikan efek setelah konten muncul.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "React"
+      ]
+    },
+    {
+      "id": "mot-motion-react-parallax",
+      "title": "Parallax",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/react-parallax",
+      "focus": "Gerak berlapis untuk kedalaman visual; gunakan statis saat reduced motion.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "React"
+      ]
+    },
+    {
+      "id": "mot-motion-react-rolling-text-button",
+      "title": "Rolling text button",
+      "kind": "motion",
+      "group": "text",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/react-rolling-text-button",
+      "focus": "Transisi label; jangan mengorbankan keterbacaan atau nama aksesibel.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "React"
+      ]
+    },
+    {
+      "id": "mot-motion-react-text-scroll-word-reveal",
+      "title": "Scroll word reveal",
+      "kind": "motion",
+      "group": "text",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/react-text-scroll-word-reveal",
+      "focus": "Ungkap penekanan teks secara bertahap; isi tetap terbaca.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "React"
+      ]
+    },
+    {
+      "id": "mot-motion-js-curtains-clip-wipe",
+      "title": "Curtains: clip wipe",
+      "kind": "motion",
+      "group": "transition",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/js-curtains-clip-wipe",
+      "focus": "Transisi antar tampilan; jangan menahan navigasi.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "mot-motion-js-add-to-basket",
+      "title": "Add to basket",
+      "kind": "motion",
+      "group": "feedback",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/js-add-to-basket",
+      "focus": "Feedback tindakan tambah ke keranjang; sinkronkan dengan state nyata.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "mot-motion-react-layout-animation",
+      "title": "Layout animation",
+      "kind": "motion",
+      "group": "layout",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/react-layout-animation",
+      "focus": "Animasi perubahan posisi atau ukuran dengan identitas tetap.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "React"
+      ]
+    },
+    {
+      "id": "mot-motion-vue-swipe-actions",
+      "title": "Swipe actions",
+      "kind": "motion",
+      "group": "interaction",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/vue-swipe-actions",
+      "focus": "Aksi gesture pada list; sediakan tombol setara.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "Vue"
+      ]
+    },
+    {
+      "id": "mot-motion-vue-smooth-tabs",
+      "title": "Smooth tabs",
+      "kind": "motion",
+      "group": "interaction",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/vue-smooth-tabs",
+      "focus": "Indikator tab mengikuti pilihan aktif.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "Vue"
+      ]
+    },
+    {
+      "id": "mot-motion-vue-path-drawing",
+      "title": "Path drawing",
+      "kind": "motion",
+      "group": "svg",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/vue-path-drawing",
+      "focus": "Reveal garis SVG untuk proses atau diagram.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "Vue"
+      ]
+    },
+    {
+      "id": "mot-motion-vue-path-morphing",
+      "title": "Path morphing",
+      "kind": "motion",
+      "group": "svg",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/vue-path-morphing",
+      "focus": "Transisi bentuk vektor; bedakan struktur path yang kompatibel.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "Vue"
+      ]
+    },
+    {
+      "id": "mot-motion-vue-reorder-items",
+      "title": "Reorder items",
+      "kind": "motion",
+      "group": "layout",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/vue-reorder-items",
+      "focus": "Urutan list berubah dengan feedback posisi; dukung keyboard.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "Vue"
+      ]
+    },
+    {
+      "id": "mot-motion-vue-scroll-linked-with-spring",
+      "title": "Scroll-linked spring",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/vue-scroll-linked-with-spring",
+      "focus": "Spring mengikuti progress; uji interupsi dan reduced motion.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "Vue"
+      ]
+    },
+    {
+      "id": "mot-motion-vue-shared-layout-animation",
+      "title": "Shared layout",
+      "kind": "motion",
+      "group": "layout",
+      "provider": "Motion",
+      "url": "https://motion.dev/examples/vue-shared-layout-animation",
+      "focus": "Identitas visual berpindah antar state tanpa kehilangan fokus.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "Vue"
+      ]
+    },
+    {
+      "id": "mot-codrops-infinite-gallery",
+      "title": "Infinite scroll gallery + Flip",
+      "kind": "motion",
+      "group": "gallery",
+      "provider": "Codrops",
+      "url": "https://tympanus.net/codrops/2026/07/30/building-an-infinite-gsap-scroll-gallery-with-parallax-and-flip-transitions/",
+      "focus": "Galeri scroll, parallax dan transisi menuju detail. Gunakan alternatif list normal.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "Flip"
+      ]
+    },
+    {
+      "id": "mot-codrops-blender-camera",
+      "title": "Scroll-driven 3D gallery",
+      "kind": "motion",
+      "group": "3d",
+      "provider": "Codrops",
+      "url": "https://tympanus.net/codrops/2026/07/07/building-a-scroll-driven-3d-gallery-using-a-blender-camera-path-with-three-js-and-gsap/",
+      "focus": "Camera path Blender untuk storytelling WebGL; siapkan fallback gambar.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "Three.js",
+        "Blender"
+      ]
+    },
+    {
+      "id": "mot-codrops-infinite-lenis",
+      "title": "Infinite scroll + Lenis",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "Codrops",
+      "url": "https://tympanus.net/codrops/2026/05/28/the-never-ending-story-building-a-seamless-infinite-scroll-experience-with-gsap-lenis/",
+      "focus": "Eksperimen parallax looping; jangan pakai untuk alur tugas yang memerlukan akhir halaman.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "Lenis"
+      ]
+    },
+    {
+      "id": "mot-codrops-svg-map",
+      "title": "Scroll-driven SVG map",
+      "kind": "motion",
+      "group": "svg",
+      "provider": "Codrops",
+      "url": "https://tympanus.net/codrops/2026/05/21/creating-scroll-driven-svg-map-animations-with-gsap/",
+      "focus": "Animasi rute atau diagram untuk mendukung cerita; teks harus tetap tersedia.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "SVG"
+      ]
+    },
+    {
+      "id": "mot-codrops-svg-mask",
+      "title": "SVG mask scroll transitions",
+      "kind": "motion",
+      "group": "transition",
+      "provider": "Codrops",
+      "url": "https://tympanus.net/codrops/2026/03/11/svg-mask-transitions-on-scroll-with-gsap-and-scrolltrigger/",
+      "focus": "Reveal gambar dengan mask SVG dan scroll; tidak untuk menyembunyikan CTA.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "ScrollTrigger",
+        "SVG"
+      ]
+    },
+    {
+      "id": "mot-codrops-sticky-grid",
+      "title": "Sticky grid scroll",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "Codrops",
+      "url": "https://tympanus.net/codrops/2026/03/02/sticky-grid-scroll-building-a-scroll-driven-animated-grid/",
+      "focus": "Galeri grid dengan bagian sticky; periksa ruang scroll mobile.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "ScrollTrigger"
+      ]
+    },
+    {
+      "id": "mot-codrops-horizontal-webgl",
+      "title": "Horizontal parallax gallery",
+      "kind": "motion",
+      "group": "3d",
+      "provider": "Codrops",
+      "url": "https://tympanus.net/codrops/2026/02/19/creating-a-smooth-horizontal-parallax-gallery-from-dom-to-webgl/",
+      "focus": "Bandingkan pendekatan DOM dan WebGL; mulai dari versi yang paling ringan.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Three.js",
+        "WebGL",
+        "CSS"
+      ]
+    },
+    {
+      "id": "mot-gsap-scroll-doc",
+      "title": "ScrollTrigger",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "GSAP",
+      "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+      "focus": "Dokumentasi trigger, scrub dan pin.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "ScrollTrigger"
+      ]
+    },
+    {
+      "id": "mot-gsap-observer-doc",
+      "title": "Observer",
+      "kind": "motion",
+      "group": "interaction",
+      "provider": "GSAP",
+      "url": "https://gsap.com/docs/v3/Plugins/Observer/",
+      "focus": "Dokumentasi input gesture; jangan mengambil alih scroll tanpa kebutuhan.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP",
+        "Observer"
+      ]
+    },
+    {
+      "id": "mot-gsap-core",
+      "title": "GSAP core and plugins",
+      "kind": "motion",
+      "group": "library",
+      "provider": "GSAP",
+      "url": "https://gsap.com/docs/v3/",
+      "focus": "Pilih timeline, easing, stagger, cleanup dan plugin berdasarkan proyek.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "GSAP"
+      ]
+    },
+    {
+      "id": "mot-motion-layout-doc",
+      "title": "Motion layout guide",
+      "kind": "motion",
+      "group": "layout",
+      "provider": "Motion",
+      "url": "https://motion.dev/docs/react-layout-animations",
+      "focus": "Panduan layout dan shared layout di React.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "React"
+      ]
+    },
+    {
+      "id": "mot-motion-animation-doc",
+      "title": "Motion animation guide",
+      "kind": "motion",
+      "group": "library",
+      "provider": "Motion",
+      "url": "https://motion.dev/docs/react-animation",
+      "focus": "Panduan keyframes, gestures dan animasi state.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Motion",
+        "React"
+      ]
+    },
+    {
+      "id": "mot-lenis",
+      "title": "Lenis smooth scrolling",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "Lenis",
+      "url": "https://lenis.dev/",
+      "focus": "Sinkronisasi scroll dan efek; uji anchor, touch, keyboard dan reduced motion.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Lenis"
+      ]
+    },
+    {
+      "id": "mot-anime",
+      "title": "Anime.js animation engine",
+      "kind": "motion",
+      "group": "library",
+      "provider": "Anime.js",
+      "url": "https://animejs.com/",
+      "focus": "Alternatif timeline, stagger, SVG dan draggable; hindari dua engine yang menduplikasi fungsi.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Anime.js"
+      ]
+    },
+    {
+      "id": "mot-rive",
+      "title": "Rive state machines",
+      "kind": "motion",
+      "group": "interaction",
+      "provider": "Rive",
+      "url": "https://rive.app/docs/runtimes/state-machines",
+      "focus": "Animasi vektor interaktif berbasis state; pilih runtime sesuai platform.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Rive"
+      ]
+    },
+    {
+      "id": "mot-lottie",
+      "title": "LottieFiles animation library",
+      "kind": "motion",
+      "group": "feedback",
+      "provider": "LottieFiles",
+      "url": "https://lottiefiles.com/free-animations",
+      "focus": "Cari ikon, loader, success dan ilustrasi; periksa lisensi tiap aset.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Lottie"
+      ]
+    },
+    {
+      "id": "mot-three",
+      "title": "Three.js example gallery",
+      "kind": "motion",
+      "group": "3d",
+      "provider": "Three.js",
+      "url": "https://threejs.org/examples/",
+      "focus": "Contoh renderer, animasi, lighting dan efek; gunakan hanya kebutuhan yang sesuai.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "Three.js",
+        "WebGL",
+        "WebGPU"
+      ]
+    },
+    {
+      "id": "mot-waapi",
+      "title": "Web Animations API",
+      "kind": "motion",
+      "group": "library",
+      "provider": "MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API",
+      "focus": "Animasi native dengan kontrol playback, cancel dan timing.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "WAAPI"
+      ]
+    },
+    {
+      "id": "mot-view-transitions",
+      "title": "View Transition API",
+      "kind": "motion",
+      "group": "transition",
+      "provider": "MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+      "focus": "Transisi native state/navigasi; feature detection dan fallback.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "CSS",
+        "View Transition API"
+      ]
+    },
+    {
+      "id": "mot-scroll-css",
+      "title": "CSS scroll-driven animations",
+      "kind": "motion",
+      "group": "scroll",
+      "provider": "MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations",
+      "focus": "Progress scroll native; gunakan progressive enhancement.",
+      "preview": null,
+      "evidence": "page-metadata",
+      "style_tags": [],
+      "technologies": [
+        "CSS"
+      ]
+    }
+  ]
+}

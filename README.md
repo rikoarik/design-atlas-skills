@@ -218,3 +218,15 @@ python3 -m unittest discover -s tests -v
 The original asset-inclusive package was tested with Claude Code, Codex, OpenCode and Hermes. The lightweight distribution preserves the skill format and catalog but replaces bundled image delivery with explicit on-demand downloads. Run the installer and validation tests for this revision before deploying; image-viewing and network capabilities remain harness-dependent.
 
 This is a curated snapshot, not every Pin or every possible style/project combination. Motion references are mostly stills. Reference imagery is third-party material with unverified reuse rights, not a production asset license. See [collection status](skills/dexotic-design-atlas/references/collection-status.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Extended online index & motion library
+
+The historical checksum-backed Pinterest catalog is retained (337 images). A separate online index adds **33 design works and 45 motion references**, for 415 total indexed references. Fourteen new thumbnails were visually reviewed; other new entries are source metadata, not verified playback. No new image binaries ship with the skill.
+
+```bash
+python3 skills/dexotic-design-atlas/scripts/discover.py --kind motion --tech GSAP --limit 8
+python3 skills/dexotic-design-atlas/scripts/discover.py --kind design --project marketing-landing --limit 8
+python3 skills/dexotic-design-atlas/scripts/discover.py --check
+```
+
+The website's online index uses the same catalog, shared shortlist, custom filters and bilingual controls. The portable [online gallery](skills/dexotic-design-atlas/assets/online-gallery.html) uses remote thumbnails; the [12 original motion patterns](skills/dexotic-design-atlas/assets/examples/motion-patterns.html) are dependency-free WAAPI/JavaScript demonstrations. External GSAP, Motion, Codrops and other examples are linked at source, not copied or embedded. Inspect live behavior and source licensing before adapting.
