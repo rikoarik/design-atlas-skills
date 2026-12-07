@@ -75,7 +75,7 @@ export const sources=[
   ["Motion","Animation examples","https://motion.dev/examples"],
   ["GSAP","Timeline and scroll patterns","https://gsap.com/docs/v3/Plugins/ScrollTrigger/"]
 ];
-export function makePrompt(o:PromptOptions, projects:Profile[],styles:Profile[], selected:Reference[]) {
+export function makePrompt(o:PromptOptions, projects:Profile[],styles:Profile[], selected:(Pick<Reference,"id"|"title"|"source"> & {evidence?:string})[]) {
   const id=o.language==="id", t=(en:string,bahasa:string)=>id?bahasa:en;
   const project=projects.find(p=>p.id===o.project)?.label||humanize(o.project);
   const style=styles.find(s=>s.id===o.style)?.label||t("Recommend based on function and audience","Rekomendasikan sesuai fungsi dan audiens");
@@ -100,7 +100,7 @@ export function makePrompt(o:PromptOptions, projects:Profile[],styles:Profile[],
   if(o.icons!=="none")steps.push(o.icons==="auto"?t("Choose one suitable icon family and use it consistently.","Pilih satu keluarga ikon dan gunakan konsisten."):t("Use "+o.icons+" consistently.","Gunakan "+o.icons+" secara konsisten."));
   steps.push(movements[o.motion][id?1:0],goals[o.deliverable][id?1:0],t("Verify the output against the brief, actual interactions and accessibility. Report sources, design decisions and tool limitations.","Validasi keluaran terhadap brief, interaksi nyata dan aksesibilitas. Laporkan sumber, keputusan desain dan batasan alat."));
   const lines=[t("Use the Dexotic Design Atlas skill (dexotic-design-atlas).","Gunakan skill Dexotic Design Atlas (dexotic-design-atlas)."),"",t("Project type","Jenis proyek")+": "+project,t("Visual style","Gaya visual")+": "+style,"Brief: "+(o.brief.trim()||t("Inspect the project context first.","Tinjau konteks proyek terlebih dahulu.")),"",t("WORKFLOW","ALUR KERJA"),...steps.map((s,i)=>(i+1)+". "+s)];
-  if(selected.length)lines.push("",t("SELECTED REFERENCES","REFERENSI PILIHAN"),...selected.map(r=>"- "+r.id+": "+r.title+" ("+(r.source||"local catalog")+")"),t("Check relevance; do not force mismatched references.","Periksa kecocokan; jangan memaksakan referensi yang tidak relevan."));
+  if(selected.length)lines.push("",t("SELECTED REFERENCES","REFERENSI PILIHAN"),...selected.map(r=>"- "+r.id+": "+r.title+" ("+(r.source||"local catalog")+")"+(r.evidence?" ["+r.evidence+"]":"")),t("Check relevance; do not force mismatched references. Resolve external IDs using scripts/discover.py; inspect original pages and live motion. Use reference_assets.py only for checksum-backed Pinterest IDs.","Periksa kecocokan; jangan memaksakan referensi yang tidak relevan. Cari ID eksternal dengan scripts/discover.py; inspeksi halaman dan motion aktual. Gunakan reference_assets.py hanya untuk ID Pinterest dengan checksum."));
   lines.push("",t("Never claim inspection, rendering or canvas editing unless actually performed.","Jangan klaim inspeksi, render atau edit canvas jika belum benar-benar dilakukan."));
   return lines.join("\n");
 }

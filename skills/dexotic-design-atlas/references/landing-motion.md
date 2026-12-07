@@ -1,6 +1,6 @@
 # Landing pages and motion playbook
 
-Read [multi-source.md](multi-source.md) for external candidates. Use the existing local project/style routing, then choose references per section rather than copying an entire website. Open [original interactive demo](../assets/examples/landing-motion.html) in a browser; it is a teaching example, not a fixed template for every brief.
+Read [multi-source.md](multi-source.md) and [online-gallery.md](online-gallery.md) for external candidates. Use `scripts/discover.py --kind motion --tech GSAP` to locate individual demo pages and tutorials; play the example before assessing actual motion. Use the existing local project/style routing, then choose references per section rather than copying an entire website. Open [original interactive demo](../assets/examples/landing-motion.html) in a browser; it is a teaching example, not a fixed template for every brief.
 
 ## Design recipes
 

@@ -86,3 +86,7 @@ Tag menunjukkan ciri visual yang terlihat dan penilaian editorial untuk pemiliha
 Mulai dari `scripts/recommend.py` dengan jenis proyek, brief, dan gaya eksplisit bila ada. Buka gambar terpilih, sesuaikan prinsipnya dengan isi proyek, lalu gunakan panduan anti-slop, komponen reusable, dan ikon. `assets/gallery.html` menyediakan filter kategori, gaya, dan kata kunci dengan gambar online lazy-loaded. Gambar tidak ikut instalasi; `assets/images/` hanya cache opsional.
 
 Jumlah aktual setelah pembaruan berikutnya dapat diperiksa dengan `python3 scripts/catalog.py stats`. Jalankan `python3 scripts/catalog.py check` setelah perubahan berkas atau metadata.
+
+## Online expansion
+
+The separate `online-gallery.json` adds 33 design works and 45 motion resources, including 14 inspected source thumbnails. This is not a change to the 337 checksum-backed references or a claim of 78 additional downloaded images. See [online-gallery.md](online-gallery.md).

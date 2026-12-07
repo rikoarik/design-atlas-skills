@@ -103,7 +103,26 @@ def main() -> int:
     if check.returncode or not image_check.get("ok"):
         errors.extend(image_check.get("errors", ["Catalog check failed"]))
 
+    online_check = subprocess.run(
+        [sys.executable, str(SKILL / "scripts/discover.py"), "--check"],
+        check=False, capture_output=True, text=True,
+    )
+    if online_check.returncode:
+        errors.append("Online index validation failed: " + (online_check.stderr or online_check.stdout))
+    online_entries = json.loads((SKILL / "references/online-gallery.json").read_text(encoding="utf-8"))["entries"]
+    portable = (SKILL / "assets/online-gallery.html").read_text(encoding="utf-8")
+    match = re.search(r'<script type="application/json" id="online-data">(.*?)</script>', portable, re.DOTALL)
+    if not match:
+        errors.append("Portable online index data missing")
+    else:
+        embedded = json.loads(match.group(1))
+        if isinstance(embedded, dict):
+            embedded = embedded.get("entries")
+        if embedded != online_entries:
+            errors.append("Portable online index differs from canonical catalog")
     result = {
+        "online_design_references": sum(r["kind"] == "design" for r in online_entries),
+        "online_motion_references": sum(r["kind"] == "motion" for r in online_entries),
         "ok": not errors,
         "skill": SKILL.name,
         "references": len(catalog),

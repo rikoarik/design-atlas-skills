@@ -1,13 +1,14 @@
 import type { Locale } from "./i18n";
-export type Counts={count:number;categories:number;styles:number;projects:number};
+export type Counts={count:number;categories:number;styles:number;projects:number;onlineDesign?:number;onlineMotion?:number};
 export const copy={
  id:{title:"Dexotic Design Atlas — Skill Desain AI & Referensi Visual",description:"Jelajahi referensi visual terkurasi, buat prompt desain, dan gunakan Dexotic Design Atlas di Claude Code, Codex, OpenCode, Hermes, Figma MCP, dan lainnya."},
  en:{title:"Dexotic Design Atlas — AI Design Skill & Visual References",description:"Browse curated visual references, build design prompts, and use Dexotic Design Atlas with Claude Code, Codex, OpenCode, Hermes, Figma MCP, and more."}
 };
 export function facts(c:Counts,locale:Locale){
- return locale==="id"
+ const extra=c.onlineDesign!==undefined&&c.onlineMotion!==undefined?(locale==="id"?` Indeks online tambahan berisi ${c.onlineDesign} karya desain dan ${c.onlineMotion} referensi motion, tanpa membundel gambar baru.`:` The extended online index adds ${c.onlineDesign} design works and ${c.onlineMotion} motion references without bundling new images.`):"";
+ return (locale==="id"
  ?`Dexotic Design Atlas adalah paket Agent Skills untuk memilih referensi, menyusun arah kreatif, merancang komponen reusable, dan memeriksa kualitas visual. Katalog saat ini berisi ${c.count} referensi gambar online, ${c.categories} kategori desain, ${c.styles} profil gaya, dan ${c.projects} tipe proyek.`
- :`Dexotic Design Atlas is an Agent Skills package for selecting references, defining creative direction, designing reusable components, and reviewing visual quality. The current catalog contains ${c.count} online reference images, ${c.categories} design categories, ${c.styles} style profiles, and ${c.projects} project types.`;
+ :`Dexotic Design Atlas is an Agent Skills package for selecting references, defining creative direction, designing reusable components, and reviewing visual quality. The current catalog contains ${c.count} online reference images, ${c.categories} design categories, ${c.styles} style profiles, and ${c.projects} project types.`)+extra;
 }
 export function questions(locale:Locale):{question:string;answer:string}[]{
  if(locale==="id")return [
