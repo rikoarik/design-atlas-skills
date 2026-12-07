@@ -1,0 +1,90 @@
+name: Import Design Atlas once
+
+"on":
+  push:
+    branches: [main]
+    paths: [.github/atlas-bootstrap.json.gz.b64]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-atlas-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main' && github.repository == 'rikoarik/design-atlas-skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Import verified package metadata when bootstrapping
+        id: bootstrap
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import gzip
+          import hashlib
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import re
+
+          bundle = Path('.github/atlas-bootstrap.json.gz.b64')
+          expected = ''
+          if bundle.is_file():
+              payload = json.loads(gzip.decompress(base64.b64decode(bundle.read_bytes(), validate=True)))
+              expected = payload['expected_tree']
+              if not re.fullmatch(r'[0-9a-f]{40}', expected):
+                  raise SystemExit('Invalid expected Git tree')
+              allowed_roots = {'skills', 'tools', 'tests', 'docs'}
+              allowed_files = {'.gitignore', 'LICENSE', 'README.md', 'THIRD_PARTY_NOTICES.md'}
+              prepared = []
+              for record in payload['files']:
+                  relative = PurePosixPath(record['path'])
+                  if relative.is_absolute() or '..' in relative.parts or '\\' in record['path']:
+                      raise SystemExit('Unsafe package path')
+                  if record['path'] not in allowed_files and relative.parts[0] not in allowed_roots:
+                      raise SystemExit('Unexpected package path')
+                  data = record['content'].encode('utf-8')
+                  if hashlib.sha256(data).hexdigest() != record['sha256']:
+                      raise SystemExit('Package file checksum mismatch')
+                  prepared.append((Path(*relative.parts), data))
+              for path, data in prepared:
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  path.write_bytes(data)
+              bundle.unlink()
+              print(f'Imported {len(prepared)} verified package files')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('expected_tree=' + expected + '\n')
+          PY
+      - name: Restore missing reference images and verify every checksum
+        run: python3 tools/restore_assets.py --jobs 6
+      - name: Rebuild the offline gallery
+        working-directory: skills/dexotic-design-atlas
+        run: python3 scripts/catalog.py gallery --image-mode relative --output assets/gallery.html
+      - name: Validate complete package
+        run: python3 tools/validate.py
+      - name: Commit the verified collection
+        env:
+          EXPECTED_ATLAS_TREE: ${{ steps.bootstrap.outputs.expected_tree }}
+        shell: bash
+        run: |
+          git add --all
+          git rm --cached --ignore-unmatch -- .github/workflows/import-atlas-once.yml
+          actual_tree="$(git write-tree)"
+          if [ -n "$EXPECTED_ATLAS_TREE" ] && [ "$actual_tree" != "$EXPECTED_ATLAS_TREE" ]; then
+            echo 'The restored package does not match the reviewed source tree.'
+            exit 1
+          fi
+          git add -- .github/workflows/import-atlas-once.yml
+          if git diff --cached --quiet; then
+            echo 'All reference assets are already present and verified.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish complete verified Design Atlas collection'
+          git push origin HEAD:main
