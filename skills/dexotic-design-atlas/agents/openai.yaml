@@ -1,7 +1,7 @@
 interface:
   display_name: "Dexotic Design Atlas"
-  short_description: "Visual references, anti-slop UI, reusable components, and icons"
-  default_prompt: "Use $dexotic-design-atlas to choose a design direction for my project, inspect relevant references, and apply reusable components and a consistent icon family."
+  short_description: "Design references, Figma, landing pages, motion, and reusable systems"
+  default_prompt: "Use $dexotic-design-atlas to select visual references, choose a design direction, and deliver it in Figma, code, or the requested design medium."
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 policy:

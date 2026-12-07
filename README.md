@@ -79,6 +79,29 @@ The Python installer respects nonempty `CLAUDE_CONFIG_DIR`, `XDG_CONFIG_HOME`, a
 
 For **Hermes project installations**, run `hermes skills trust` from the intended Git project after reviewing the skill. The installer does not grant that trust automatically. For this asset-heavy package, use a full-folder installation; importing only `SKILL.md` or referenced Markdown can omit images whose paths are stored in the JSON catalog. See [compatibility details](docs/compatibility.md).
 
+## Universal design workflows
+
+The offline 337-image catalog is unchanged. The skill now also provides a multi-source discovery directory, specific external landing-page and motion candidates, a native Figma workflow, and a runnable original motion demo. External links are not downloaded assets or verified motion recordings.
+
+- [Multi-source reference atlas](skills/dexotic-design-atlas/references/multi-source.md)
+- [Figma MCP and design destinations](skills/dexotic-design-atlas/references/figma-workflow.md)
+- [Landing page and motion playbook](skills/dexotic-design-atlas/references/landing-motion.md)
+- [Interactive offline demo](skills/dexotic-design-atlas/assets/examples/landing-motion.html) — open the downloaded HTML in a browser.
+
+Global interactive agent selection:
+
+```bash
+npx skills add rikoarik/design-atlas-skills --skill dexotic-design-atlas -g
+```
+
+Install to all CLI-supported targets (not every AI product):
+
+```bash
+npx skills add rikoarik/design-atlas-skills --skill dexotic-design-atlas --agent '*' -g -y
+```
+
+For Figma-native output connect the official remote Figma MCP and use the official Figma skills, with a supported client and edit rights. No MCP is required for offline reference browsing or design guidance. Design-only requests must not default to code.
+
 ## Use it
 
 Ask your agent to use **Dexotic Design Atlas**. In Claude Code, invoke `/dexotic-design-atlas`; in Codex, use `$dexotic-design-atlas` or the skill selector. Other harnesses can select the skill through their own skill mechanism.
