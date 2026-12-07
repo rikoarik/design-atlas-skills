@@ -79,6 +79,48 @@ The Python installer respects nonempty `CLAUDE_CONFIG_DIR`, `XDG_CONFIG_HOME`, a
 
 For **Hermes project installations**, run `hermes skills trust` from the intended Git project after reviewing the skill. The installer does not grant that trust automatically. For this asset-heavy package, use a full-folder installation; importing only `SKILL.md` or referenced Markdown can omit images whose paths are stored in the JSON catalog. See [compatibility details](docs/compatibility.md).
 
+## Universal design workflows
+
+The offline 337-image catalog is unchanged. The skill now also provides a multi-source discovery directory, specific external landing-page and motion candidates, a native Figma workflow, and a runnable original motion demo. External links are not downloaded assets or verified motion recordings.
+
+- [Multi-source reference atlas](skills/dexotic-design-atlas/references/multi-source.md)
+- [Figma MCP and design destinations](skills/dexotic-design-atlas/references/figma-workflow.md)
+- [Landing page and motion playbook](skills/dexotic-design-atlas/references/landing-motion.md)
+- [Interactive offline demo](skills/dexotic-design-atlas/assets/examples/landing-motion.html) — open the downloaded HTML in a browser.
+
+Global interactive agent selection:
+
+```bash
+npx skills add rikoarik/design-atlas-skills --skill dexotic-design-atlas -g
+```
+
+Install to all CLI-supported targets (not every AI product):
+
+```bash
+npx skills add rikoarik/design-atlas-skills --skill dexotic-design-atlas --agent '*' -g -y
+```
+
+For Figma-native output connect the official remote Figma MCP and use the official Figma skills, with a supported client and edit rights. No MCP is required for offline reference browsing or design guidance. Design-only requests must not default to code.
+
+## Design Atlas website
+
+The same repository includes the public-facing Atlas website and interactive workspace at [`index.html`](index.html). It uses the skill's existing catalog, project/style profiles, and image files directly, without duplicating the collection or requiring a backend.
+
+- Visual gallery with search, category/style filters, source links, reference detail, favorites and shortlists.
+- Prompt Studio with eight starting templates, Indonesian/English output, editable brief, style and motion preferences, and selected reference IDs.
+- Motion Lab, external discovery directory, and an installer command builder.
+- Favorites and shortlist are stored locally in your browser. Prompts are assembled in the browser, not sent to an AI service.
+
+Preview from the repository root:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. A local HTTP server is needed because the website loads JSON with Fetch; opening the source HTML directly from disk may not load the gallery.
+
+For static hosting (e.g. Vercel or GitHub Pages), use the repository root and retain the `skills/dexotic-design-atlas/` directory alongside `index.html`. No build step, environment variables, or backend are required. The installed skill remains in its own folder and is independent of the website. The website does not include private Figma data or install tools automatically.
+
 ## Use it
 
 Ask your agent to use **Dexotic Design Atlas**. In Claude Code, invoke `/dexotic-design-atlas`; in Codex, use `$dexotic-design-atlas` or the skill selector. Other harnesses can select the skill through their own skill mechanism.
