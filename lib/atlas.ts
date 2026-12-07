@@ -37,12 +37,12 @@ export function sortReferences(refs:Reference[]) {
   return [...refs].sort((a,b)=>rank(a.id)-rank(b.id));
 }
 export type Filters = { query:string; category:string; style:string; savedOnly:boolean };
-export function filterReferences(refs:Reference[], f:Filters, saved:string[]) {
+export function filterReferences(refs:Reference[], f:Filters, saved:string[], aliases?:(r:Reference)=>string[]) {
   const terms=f.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const favorites=new Set(saved);
   return refs.filter(r=>
     (!f.category||r.category===f.category)&&(!f.style||r.styles.includes(f.style))&&
-    (!f.savedOnly||favorites.has(r.id))&&terms.every(t=>[r.id,r.title,r.category,categories[r.category],...r.styles,...r.tags,...r.observations,r.principle].join(" ").toLowerCase().includes(t)));
+    (!f.savedOnly||favorites.has(r.id))&&terms.every(t=>[r.id,r.title,r.category,categories[r.category],...r.styles,...r.tags,...r.observations,r.principle,...(aliases?.(r)||[])].join(" ").toLowerCase().includes(t)));
 }
 export type Deliverable="code"|"figma"|"direction"|"audit"|"motion";
 export type MotionMode="auto"|"restrained"|"expressive"|"none";

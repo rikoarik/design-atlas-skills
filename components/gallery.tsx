@@ -42,7 +42,7 @@ export function Gallery({refs,styles}:{refs:Reference[];styles:Profile[]}){
   const [query,setQuery]=useState(""),[category,setCategory]=useState(""),[style,setStyle]=useState(""),[savedOnly,setSavedOnly]=useState(false),[shown,setShown]=useState(24),[detail,setDetail]=useState<Reference|null>(null);
   const saved=useAtlasStore(s=>s.saved),selected=useAtlasStore(s=>s.selected),toggleSaved=useAtlasStore(s=>s.toggleSaved),toggleSelected=useAtlasStore(s=>s.toggleSelected);
   const cats=useMemo(()=>[...new Set(refs.map(r=>r.category))].sort(),[refs]);
-  const results=useMemo(()=>filterReferences(refs,{query,category,style,savedOnly},saved),[refs,query,category,style,savedOnly,saved]);
+  const results=useMemo(()=>filterReferences(refs,{query,category,style,savedOnly},saved,r=>[categoryLabel(r.category,categories[r.category]||humanize(r.category),"id"),...styleLabels(r.styles.map(s=>({id:s,label:humanize(s)})),"id").map(s=>s.label)]),[refs,query,category,style,savedOnly,saved]);
   const count=(xs:string[])=>refs.filter(r=>xs.includes(r.id)).length;
   return <section id="explore" className="section shell">
     <SectionHead index={t("01 / VISUAL LIBRARY","01 / PERPUSTAKAAN VISUAL")} title={t("Find your direction","Temukan arah desain")} description={t("From a minimal dashboard to an expressive poster. Browse actual references and build a shortlist for your next brief.","Dari dasbor minimalis hingga poster ekspresif. Jelajahi referensi nyata dan susun shortlist untuk brief berikutnya.")}/>

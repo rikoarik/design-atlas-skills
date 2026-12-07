@@ -1,5 +1,5 @@
 "use client";
-import { useMemo,useState } from "react";
+import { useEffect,useMemo,useState } from "react";
 import { Download,X } from "lucide-react";
 import { makePrompt,presets,type Profile,type Reference,type PromptOptions } from "@/lib/atlas";
 import { useAtlasStore } from "@/lib/store";
@@ -12,6 +12,26 @@ const initial:PromptOptions={project:presets[0].project,style:presets[0].style,d
 export function PromptStudio({refs,projects,styles}:{refs:Reference[];projects:Profile[];styles:Profile[]}){
   const {locale,t}=useLocale();
   const [options,setOptions]=useState<PromptOptions>(()=>({...initial,language:locale,brief:localizePreset(presets[0],locale).brief})),[preset,setPreset]=useState(0);
+  const [draftReady,setDraftReady]=useState(false);
+  // Retain an active brief during full-page navigation between language routes.
+  useEffect(()=>{
+    try{
+      const raw=sessionStorage.getItem("dexotic-atlas-prompt-v1");
+      if(raw){
+        const d=JSON.parse(raw) as Partial<PromptOptions>;
+        if(projects.some(p=>p.id===d.project)&&(d.style===""||styles.some(s=>s.id===d.style))
+          &&["code","figma","direction","audit","motion"].includes(d.deliverable||"")
+          &&["auto","restrained","expressive","none"].includes(d.motion||"")
+          &&(d.language==="id"||d.language==="en")&&typeof d.brief==="string"
+          &&["auto","none","Lucide","Phosphor","Tabler","Material Symbols"].includes(d.icons||"")
+          &&typeof d.anti==="boolean"&&typeof d.reuse==="boolean"&&typeof d.external==="boolean"){
+          setOptions(d as PromptOptions);setPreset(-1);
+        }
+      }
+    }catch{/* Browser storage may be unavailable. */}
+    setDraftReady(true);
+  },[projects,styles]);
+  useEffect(()=>{if(draftReady)try{sessionStorage.setItem("dexotic-atlas-prompt-v1",JSON.stringify(options))}catch{/* Optional local persistence. */}},[options,draftReady]);
   const selectedIds=useAtlasStore(s=>s.selected),toggle=useAtlasStore(s=>s.toggleSelected),clear=useAtlasStore(s=>s.clearSelected);
   const selected=useMemo(()=>refs.filter(r=>selectedIds.includes(r.id)),[refs,selectedIds]);
   const prompt=useMemo(()=>makePrompt(options,projectLabels(projects,options.language),styleLabels(styles,options.language),selected),[options,projects,styles,selected]);

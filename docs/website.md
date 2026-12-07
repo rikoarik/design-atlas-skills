@@ -22,6 +22,29 @@ npm run preview
 
 The static build is emitted to `out/`. On Vercel choose the Next.js framework preset and repository root. A static host can serve `out/` directly. No backend, credentials, AI calls, or MCP connection are required.
 
+## Language and navigation
+
+Indonesian is the default at `/`; English is served at `/en/`. Both routes are statically rendered with the correct document language. The language selector changes the URL rather than hiding an alternate language behind JavaScript. Prompt language is independent. Favorites and selected reference IDs remain browser-local.
+
+The header is sticky at desktop and mobile widths. A ResizeObserver updates the CSS scroll-padding offset so anchor navigation accounts for header height; Lenis uses this offset. All visible dropdowns use the same Radix Select-based component with custom editorial styling, keyboard navigation, typeahead, Escape dismissal, selected states, scrollable lists and a portal above the sticky header. Radix may render hidden form controls for accessibility/form behavior.
+
+## Production SEO and GEO
+
+Set `SITE_URL` to the actual public HTTPS origin (no path or query), e.g. your production custom domain, in the build environment. On Vercel the fallback is `VERCEL_PROJECT_PRODUCTION_URL` when available. See `.env.example`. With an unknown or invalid origin, metadata deliberately uses noindex, omits canonical/hreflang URLs, and emits an empty sitemap rather than fabricating a domain. Preview builds are also noindex.
+
+- Per-language title, description, canonical, bidirectional hreflang (including x-default), Open Graph and Twitter metadata; two original 1200×630 share cards are generated during asset preparation.
+- `/robots.txt` permits public crawling; `/sitemap.xml` includes the two production language URLs when configured.
+- Server-rendered descriptive content, a visible About/FAQ section, and JSON-LD WebSite, WebPage and SoftwareSourceCode entities. No fabricated ratings, testimonials, or guaranteed rich results.
+- `/llms.txt` provides an optional machine-readable summary, actual source links, current catalog counts, install instructions and limitations for consumers that support it. It is not a Google ranking requirement or a promise of citation by AI assistants.
+- Optional `GOOGLE_SITE_VERIFICATION` for Search Console ownership verification.
+
+After production deployment: verify both pages return 200, inspect the initial HTML (lang, title, description, canonical, reciprocal hreflang, robots and JSON-LD), fetch sitemap/robots/llms, test both share images, submit sitemap in Search Console, and check indexing. Validate structured data and audit mobile Core Web Vitals, keyboard and reduced-motion behavior. Indexing and AI citation are not guaranteed.
+
+Official guidance:
+- https://developers.google.com/search/docs/specialty/international/localized-versions
+- https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- https://nextjs.org/docs/app/getting-started/metadata-and-og-images
+
 ## Design
 
 - App Router and TypeScript, Tailwind utilities and shared editorial design tokens.

@@ -85,3 +85,7 @@ html{scroll-padding-top:calc(var(--header-height) + 16px)}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:24px}.filter .custom-select-trigger{max-width:none;padding:8px 5px;font-size:12px}.fields .custom-select-trigger{font-size:12px;padding:9px}.site-header .brand svg{width:22px;height:22px}}
 @media(max-width:360px){.site-header .brand{font-size:18px!important;gap:5px}.site-header .brand svg{width:18px;height:18px}.site-header .nav-install{padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){.custom-select-menu{animation:none}.custom-select-chevron,.custom-select-trigger{transition:none}}
+
+.custom-select-menu{display:flex;flex-direction:column}
+.custom-select-viewport{flex:1 1 auto;min-height:0;max-height:none}
+.custom-select-scroll{flex:0 0 24px}
