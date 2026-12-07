@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -13,7 +13,7 @@ export function useAtlasMotion(root:RefObject<HTMLElement|null>){
     const mm=gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)",()=>{
       const lenis=new Lenis({autoRaf:false,smoothWheel:true,syncTouch:false,anchors:true,allowNestedScroll:true});
-      lenis.on("scroll",ScrollTrigger.update);
+      lenis.on("scroll",()=>ScrollTrigger.update());
       const tick=(t:number)=>lenis.raf(t*1000);
       gsap.ticker.add(tick);
       const timeline=gsap.timeline({defaults:{ease:"power3.out"}});
@@ -43,7 +43,8 @@ const examples:{mode:Mode;title:string;description:string}[]=[
 ];
 function MotionExample({mode,title,description}:typeof examples[number]){
   const button=useRef<HTMLButtonElement>(null),context=useRef<gsap.Context|null>(null);
-  useEffect(()=>()=>{context.current?.revert()},[]);
+  const [reduced,setReduced]=useState(false);
+  useEffect(()=>{const media=matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>{setReduced(media.matches);if(media.matches)context.current?.revert()};sync();media.addEventListener("change",sync);return ()=>{media.removeEventListener("change",sync);context.current?.revert()}},[]);
   function replay(){
     if(!button.current||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     context.current?.revert();
@@ -53,7 +54,7 @@ function MotionExample({mode,title,description}:typeof examples[number]){
       if(mode==="layout")gsap.from(".layout-art i",{x:28,scale:.8,opacity:.3,duration:.55,stagger:.09,ease:"power3.out"});
     },button.current);
   }
-  return <article><button ref={button} type="button" onClick={replay} className={"motion-stage "+(mode==="mask"?"mask-stage":mode==="layout"?"layout-stage":"")} aria-label={"Replay "+title} data-lenis-prevent>
+  return <article><button ref={button} type="button" onClick={replay} className={"motion-stage "+(mode==="mask"?"mask-stage":mode==="layout"?"layout-stage":"")} aria-label={reduced?"Motion disabled by your preference":"Replay "+title} disabled={reduced} data-lenis-prevent>
     {mode==="stagger"?<div className="motion-bars" aria-hidden>{Array.from({length:5},(_,i)=><i key={i}/>)}</div>:mode==="mask"?<span className="mask-art" aria-hidden>Aa<span>.</span></span>:<span className="layout-art" aria-hidden><i/><i/><i/></span>}
     <RotateCcw className="replay-mark" size={20} aria-hidden/>
   </button><div className="motion-caption"><h3>{title}</h3><span>{description}</span></div></article>;
