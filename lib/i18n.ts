@@ -1,0 +1,29 @@
+import type { Profile, Preset } from "./atlas";
+export type Locale="id"|"en";
+export function localePath(locale:Locale){return locale==="en"?"/en/":"/"}
+const projectsEN:Record<string,string>={
+ "pos-fnb":"POS / F&B","saas-dashboard":"SaaS / admin dashboard","portfolio":"Portfolio / studio","marketing-landing":"Marketing landing page","ecommerce-web":"Web store","mobile-commerce":"Mobile commerce / ordering","mobile-utility":"Mobile booking / utility","fintech":"Financial products","education-lms":"Education / LMS","brand-identity":"Brand identity","poster-campaign":"Poster / campaign","packaging":"Packaging","editorial-book":"Book / editorial / slides","illustration":"Illustration / icons","motion-ad":"Motion / video ad","product-3d":"3D / product art direction","product-industrial":"Physical products","interior-retail":"Interior / retail / exhibition","architecture":"Architecture / landscape","fashion-textile":"Fashion / textiles","infographic":"Infographics / data","design-system":"Components / design system"
+};
+const stylesID:Record<string,string>={
+ "minimal":"Minimal / sederhana","editorial":"Editorial","swiss-grid":"Swiss / grid","typography-led":"Fokus tipografi","brutalist":"Brutalis","neo-brutalist":"Neo-brutalis","luxury-refined":"Mewah / elegan","playful":"Ceria","maximalist":"Maksimalis","retro-vintage":"Retro / vintage","y2k":"Y2K","futuristic-cyber":"Futuristik / cyber","glassmorphism":"Glassmorphism","neumorphism":"Neumorphism","skeuomorphic":"Skeuomorfik","organic-tactile":"Organik / taktil","flat-illustration":"Ilustrasi datar","isometric":"Isometrik","3d-clay":"3D / clay","geometric-bauhaus":"Geometris / Bauhaus","collage-grunge":"Kolase / grunge","monochrome":"Monokrom","gradient-mesh":"Gradien / mesh","art-deco":"Inspirasi Art Deco","art-nouveau":"Inspirasi Art Nouveau","japandi":"Japandi / natural minimalis","industrial":"Industrial","dense-functional":"Padat / fungsional","dark-ui":"UI gelap","hand-drawn":"Gambar tangan","floral-botanical":"Floral / botani","traditional-pattern":"Motif tradisional"
+};
+const categoriesID:Record<string,string>={
+ "web-landing-portfolio":"Web / landing / portofolio","dashboard-saas":"Dasbor / SaaS","mobile-app-flows":"Alur aplikasi mobile","mobile-ecommerce":"Belanja mobile","mobile-fintech-utility":"Fintech / utilitas mobile","web-ecommerce":"Toko web","branding-identity":"Identitas merek","typography-posters":"Tipografi / poster","design-system-components":"Sistem desain","data-visualization-infographic":"Visualisasi data","editorial-layout":"Tata letak editorial","illustration-icons":"Ilustrasi / ikon","packaging":"Kemasan","motion-kinetic-typography":"Motion / tipografi kinetik","3d-cgi-art-direction":"3D / CGI","industrial-product-design":"Desain industrial","interior-retail-exhibition":"Interior / retail","architecture-landscape":"Arsitektur","fashion-textile-pattern":"Fashion / tekstil","social-campaign":"Kampanye sosial"
+};
+export function projectLabels(profiles:Profile[],locale:Locale){return profiles.map(p=>({...p,label:locale==="en"?projectsEN[p.id]||p.label:p.label}))}
+export function styleLabels(profiles:Profile[],locale:Locale){return profiles.map(p=>({...p,label:locale==="id"?stylesID[p.id]||p.label:p.label}))}
+export function categoryLabel(id:string,label:string,locale:Locale){return locale==="id"?categoriesID[id]||label:label}
+const presetID:Record<string,[string,string,string]>={
+ "Landing page":["Landing page","Editorial, SaaS atau peluncuran produk","Buat landing page dengan proposisi produk yang jelas, motion yang punya tujuan, dan jalur konversi yang berfungsi."],
+ "SaaS dashboard":["Dasbor SaaS","UI padat, jelas dan reusable","Rancang dasbor aksesibel dengan hierarki informasi nyata, filter, serta state loading, kosong dan error."],
+ "Mobile application":["Aplikasi mobile","Pola native dan alur pengguna","Rancang alur utama pengguna mobile dengan navigasi, validasi input dan state yang realistis."],
+ "Figma design system":["Sistem desain Figma","Frame native dan komponen","Buat sistem desain Figma native yang editable dengan variables semantik, auto layout, komponen dan variants."],
+ "Portfolio / studio":["Portofolio / studio","Tipografi khas dan proyek terpilih","Buat portofolio editorial minimalis dengan karya terpilih, studi kasus lintas media, dan reveal yang punya tujuan."],
+ "Brand identity":["Identitas merek","Bahasa visual dan penerapannya","Kembangkan identitas merek asli dengan tipografi, warna, logo, komposisi dan contoh penerapan."],
+ "Motion campaign":["Kampanye motion","Storyboard, tipografi kinetik, timing","Buat kampanye motion dengan narasi yang jelas, timing scene, tipografi, kamera, transisi dan sound cue."],
+ "UI polish / audit":["Polish / audit UI","Perbaiki proyek yang sudah ada","Audit antarmuka yang sudah ada. Pertahankan alur produk dan komponen reusable; perbaiki hierarki, spacing, tipografi dan interaksi."]
+};
+export function localizePreset(p:Preset,locale:Locale):Preset{const a=presetID[p.title];return locale==="id"&&a?{...p,title:a[0],desc:a[1],brief:a[2]}:p}
+export function localizeBrief(brief:string,presets:Preset[],locale:Locale){const p=presets.find(p=>p.brief===brief||presetID[p.title]?.[2]===brief);return p?localizePreset(p,locale).brief:brief}
+const sourcesID:Record<string,string>={"Pinterest":"Eksplorasi visual","Dribbble":"Konsep UI dan motion","Behance":"Identitas, editorial dan kampanye","Awwwards":"Website interaktif dan scroll","Lapa Ninja":"Struktur landing page","Siteinspire":"Web editorial dan portofolio","Recent":"Arah kreatif dan motion","Mobbin":"Alur aplikasi","Figma Community":"UI kit dan prototipe editable","Showreel.Design":"Film merek dan CGI","Motion":"Contoh animasi","GSAP":"Pola timeline dan scroll"};
+export function sourceDescription(name:string,desc:string,locale:Locale){return locale==="id"?sourcesID[name]||desc:desc}

@@ -113,7 +113,9 @@ npm run dev
 
 Open http://localhost:3000. For a static deployment, run `npm run build` and serve `out/`. The repository root is also suitable for the Vercel Next.js framework preset.
 
-See [website setup and testing](docs/website.md). The skill installation commands below continue to use the independent Agent Skills folder, not the Next.js app.
+The website defaults to Bahasa Indonesia with an English route at `/en/`, custom accessible dropdowns and a sticky header. SEO and AI-readable content are included. Set `SITE_URL` to your production HTTPS domain before building (Vercel may supply its production URL automatically); without a valid origin, the website is noindex.
+
+See [website setup, SEO, and testing](docs/website.md). The skill installation commands below continue to use the independent Agent Skills folder, not the Next.js app.
 
 ## Use it
 
